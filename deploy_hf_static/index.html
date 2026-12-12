@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CustomerLens — Subscriber Retention &amp; Fair Pricing Assistant</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Clean SaaS Product Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#clGrad)" />
+            <path d="M9 21L14 15L18 18L23 10" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="23" cy="10" r="2.4" fill="#34d399"/>
+            <defs>
+              <linearGradient id="clGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563eb"/>
+                <stop offset="1" stop-color="#059669"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">CustomerLens</h1>
+          <p class="brand-sub">Smart Subscriber Retention, Fair Pricing &amp; Care Assistant</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-top" id="btnPrintAudit" title="Print or Save Customer Summary as PDF">
+          🖨 Print Summary
+        </button>
+        <button type="button" class="btn btn-top" id="btnThemeToggle" aria-label="Switch Theme" title="Switch Light / Dark Appearance">
+          <span id="themeIcon">🌙</span> <span id="themeLabel">Dark Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Simple, Friendly SaaS Navigation -->
+    <nav class="nav-tabs" role="tablist" aria-label="Main Navigation">
+      <button type="button" role="tab" aria-selected="true" class="nav-tab active" data-tab="studio">
+        Check a Customer
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="nav-tab" data-tab="simulator">
+        Retention Offer Planner
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="nav-tab" data-tab="batch">
+        Bulk Customer List
+      </button>
+      <button type="button" role="tab" aria-selected="false" class="nav-tab" data-tab="benchmarks">
+        System Accuracy &amp; Reports
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ================================================================== -->
+    <!-- TAB 1: CHECK A CUSTOMER (SIMPLE, ZERO-JARGON SAAS WORKSPACE)       -->
+    <!-- ================================================================== -->
+    <section id="tab-studio" class="tab-panel active" role="tabpanel">
+      <!-- Friendly Quick-Load Bar -->
+      <div class="quickstart-bar">
+        <div class="qs-left">
+          <span class="qs-label">Load an example customer:</span>
+          <div class="preset-pills" id="presetPillsContainer"></div>
+        </div>
+        <div class="qs-right">
+          <div class="search-box-wrap">
+            <input type="search" id="customerSearchInput" placeholder="🔍 Look up existing Customer ID (e.g. 9237)..." autocomplete="off" />
+            <div class="search-dropdown" id="searchDropdown" hidden></div>
+          </div>
+          <span class="record-badge" id="groundTruthPill" hidden></span>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- LEFT: Friendly Customer Account Form -->
+        <aside class="card account-form-card">
+          <div class="section-head">
+            <h2>Customer Account Details</h2>
+            <p>Change any detail below to immediately check their retention health and bill fairness.</p>
+          </div>
+
+          <form id="customerForm" novalidate>
+            <!-- Group 1: Basics -->
+            <div class="form-group-box">
+              <div class="group-title">Customer Profile</div>
+
+              <div class="slider-field">
+                <div class="slider-top">
+                  <label for="f_tenure">Time With Our Service</label>
+                  <span class="slider-pill" id="tenureValLabel">2 months</span>
+                </div>
+                <input type="range" id="f_tenure" min="0" max="72" step="1" value="2" />
+                <div class="slider-scale"><span>Brand New (0m)</span><span>3 Years</span><span>6 Years (72m)</span></div>
+              </div>
+
+              <div class="grid-3">
+                <div class="input-col">
+                  <label for="f_SeniorCitizen">Age Group</label>
+                  <select id="f_SeniorCitizen">
+                    <option value="0">Under 65</option>
+                    <option value="1">Senior (65+)</option>
+                  </select>
+                </div>
+                <div class="input-col">
+                  <label for="f_Partner">Has Partner</label>
+                  <select id="f_Partner">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                  </select>
+                </div>
+                <div class="input-col">
+                  <label for="f_Dependents">Dependents</label>
+                  <select id="f_Dependents">
+                    <option value="No">No</option>
+                    <option value="Yes">Yes</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group 2: Plan & Add-Ons (Clean Toggles instead of 8 dropdowns!) -->
+            <div class="form-group-box">
+              <div class="group-title">Current Plan &amp; Services</div>
+
+              <div class="grid-2">
+                <div class="input-col">
+                  <label for="f_InternetService">Internet Plan</label>
+                  <select id="f_InternetService">
+                    <option value="Fiber optic">Fiber Optic (Fastest)</option>
+                    <option value="DSL">DSL (Standard)</option>
+                    <option value="No">No Internet</option>
+                  </select>
+                </div>
+                <div class="input-col">
+                  <label for="ui_PhonePlan">Phone Plan</label>
+                  <select id="ui_PhonePlan">
+                    <option value="single">Single Phone Line</option>
+                    <option value="multi">Multiple Phone Lines</option>
+                    <option value="none">No Phone Line</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="addons-wrap">
+                <div class="addons-header">
+                  <span>Active Internet Add-Ons</span>
+                  <small id="addonsHint">Click to toggle services</small>
+                </div>
+                <div class="addon-chips" id="addonChipsGroup">
+                  <label class="chip-toggle"><input type="checkbox" id="chk_OnlineSecurity" /><span>🛡 Online Security</span></label>
+                  <label class="chip-toggle"><input type="checkbox" id="chk_OnlineBackup" /><span>☁ Cloud Backup</span></label>
+                  <label class="chip-toggle"><input type="checkbox" id="chk_DeviceProtection" /><span>📱 Device Care</span></label>
+                  <label class="chip-toggle"><input type="checkbox" id="chk_TechSupport" /><span>🎧 Priority Support</span></label>
+                  <label class="chip-toggle"><input type="checkbox" id="chk_StreamingTV" checked /><span>📺 Streaming TV</span></label>
+                  <label class="chip-toggle"><input type="checkbox" id="chk_StreamingMovies" checked /><span>🎬 Movies Pack</span></label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group 3: Contract & Billing -->
+            <div class="form-group-box">
+              <div class="group-title">Billing &amp; Contract</div>
+
+              <div class="grid-2">
+                <div class="input-col">
+                  <label for="f_Contract">Contract Type</label>
+                  <select id="f_Contract">
+                    <option value="Month-to-month">Month-to-month</option>
+                    <option value="One year">1-Year Contract</option>
+                    <option value="Two year">2-Year Contract</option>
+                  </select>
+                </div>
+                <div class="input-col">
+                  <label for="f_PaperlessBilling">Billing Format</label>
+                  <select id="f_PaperlessBilling">
+                    <option value="Yes">Paperless (Email)</option>
+                    <option value="No">Printed Mail Bill</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="input-col mt-8">
+                <label for="f_PaymentMethod">Payment Method</label>
+                <select id="f_PaymentMethod">
+                  <option value="Electronic check">Electronic Check (Manual)</option>
+                  <option value="Credit card (automatic)">Credit Card (Auto-Pay)</option>
+                  <option value="Bank transfer (automatic)">Bank Transfer (Auto-Pay)</option>
+                  <option value="Mailed check">Mailed Check (Manual)</option>
+                </select>
+              </div>
+
+              <div class="grid-2 mt-8">
+                <div class="input-col">
+                  <label for="f_MonthlyCharges">Current Monthly Bill ($)</label>
+                  <input type="number" id="f_MonthlyCharges" min="15" max="140" step="0.05" value="94.40" required />
+                </div>
+                <div class="input-col">
+                  <label for="f_TotalCharges">Total Paid So Far ($)</label>
+                  <input type="number" id="f_TotalCharges" min="0" max="10000" step="0.10" value="188.80" />
+                </div>
+              </div>
+            </div>
+          </form>
+        </aside>
+
+        <!-- RIGHT: Plain-English Executive Health & Action Dashboard -->
+        <div class="insights-column">
+          <!-- 1. Instant Plain-English Executive Action Banner -->
+          <div class="action-hero" id="executiveHeroBanner">
+            <div class="hero-left">
+              <span class="hero-status-pill" id="heroStatusPill">Checking...</span>
+              <h2 class="hero-headline" id="heroHeadline">Analyzing customer account...</h2>
+              <p class="hero-subtext" id="heroSubtext">Reviewing cancellation likelihood, monthly price fairness, and similar customer habits.</p>
+            </div>
+            <div class="hero-right">
+              <button type="button" class="btn btn-primary btn-lg" id="btnJumpSimulator">
+                Build Retention Offer →
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Three Clear Business Decision Cards -->
+          <div class="decision-cards-grid">
+            <!-- CARD A: WILL THEY CANCEL? -->
+            <article class="card insight-card">
+              <div class="insight-head">
+                <div>
+                  <span class="step-kicker">Retention Check</span>
+                  <h3>Will This Customer Stay?</h3>
+                </div>
+                <span class="pill-badge" id="churnRiskBadge">--</span>
+              </div>
+
+              <div class="gauge-wrap">
+                <svg viewBox="0 0 220 122" class="gauge-svg" aria-label="Cancellation Likelihood Meter">
+                  <path d="M 22 106 A 88 88 0 0 1 198 106" fill="none" stroke="var(--border-subtle)" stroke-width="16" stroke-linecap="round"/>
+                  <path id="gaugeArc" d="M 22 106 A 88 88 0 0 1 198 106" fill="none" stroke="#dc2626" stroke-width="16" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46"/>
+                  <text x="110" y="82" text-anchor="middle" class="gauge-pct" id="churnPctText">--%</text>
+                  <text x="110" y="103" text-anchor="middle" class="gauge-sub">Chance of Cancelling</text>
+                </svg>
+              </div>
+
+              <div class="reasons-section">
+                <div class="reasons-title">Top Reasons Behind This Score:</div>
+                <ul class="friendly-reasons-list" id="friendlyChurnReasons"></ul>
+              </div>
+            </article>
+
+            <!-- CARD B: IS THEIR MONTHLY BILL FAIR? -->
+            <article class="card insight-card">
+              <div class="insight-head">
+                <div>
+                  <span class="step-kicker">Price Check</span>
+                  <h3>Is Their Monthly Bill Fair?</h3>
+                </div>
+                <span class="pill-badge" id="priceFairnessBadge">--</span>
+              </div>
+
+              <div class="price-compare-boxes">
+                <div class="p-box">
+                  <span>They Currently Pay</span>
+                  <strong id="actualBillText">$0.00<small>/mo</small></strong>
+                </div>
+                <div class="p-box expected">
+                  <span>Fair Price for Plan</span>
+                  <strong id="expectedBillText">$0.00<small>/mo</small></strong>
+                </div>
+              </div>
+
+              <div class="friendly-callout" id="pricingStatusBox">
+                Checking plan pricing...
+              </div>
+              <button type="button" class="btn btn-outline btn-sm w-full" id="btnSyncFairBill">
+                Match Bill to Fair Plan Price
+              </button>
+
+              <div class="reasons-section mt-10">
+                <div class="reasons-title">What Makes Up Their Fair Price:</div>
+                <ul class="friendly-reasons-list" id="friendlyBillReasons"></ul>
+              </div>
+            </article>
+
+            <!-- CARD C: WHO ARE THEY SIMILAR TO & HOW TO CARE FOR THEM? -->
+            <article class="card insight-card">
+              <div class="insight-head">
+                <div>
+                  <span class="step-kicker">Customer Profile</span>
+                  <h3>Customer Group &amp; Care Tip</h3>
+                </div>
+                <span class="pill-badge purple" id="clusterGroupBadge">Group --</span>
+              </div>
+
+              <div class="persona-spotlight">
+                <div class="persona-name" id="personaNameText">--</div>
+                <p class="persona-benchmark" id="personaChurnMeta">--</p>
+              </div>
+
+              <!-- Simple, Human-Labeled 4-Quadrant Position Map -->
+              <div class="quadrant-wrap">
+                <div class="quadrant-caption">Where this customer sits among our 4 subscriber groups:</div>
+                <svg id="clusterMapSvg" viewBox="0 0 280 136" class="cluster-map-svg" aria-label="Customer Group Map"></svg>
+              </div>
+
+              <div class="care-tip-box">
+                <strong>Recommended Care Action:</strong>
+                <p id="personaActionText">--</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 2: RETENTION OFFER PLANNER (SIMPLE ROI CALCULATOR)             -->
+    <!-- ================================================================== -->
+    <section id="tab-simulator" class="tab-panel" role="tabpanel" hidden>
+      <div class="sim-layout">
+        <div class="card">
+          <div class="section-head">
+            <h2>Design a Retention Offer</h2>
+            <p>Test how upgrading their contract, adding free support, or offering a small discount lowers their chance of leaving.</p>
+          </div>
+
+          <div class="before-strip">
+            <div>
+              <span>Current Risk of Leaving</span>
+              <strong id="simBaselinePct">--%</strong>
+            </div>
+            <div>
+              <span>Current Monthly Bill</span>
+              <strong id="simBaselineBill">$--</strong>
+            </div>
+          </div>
+
+          <div class="form-group-box">
+            <div class="group-title">Try Adjusting Their Offer</div>
+            <div class="grid-2">
+              <div class="input-col">
+                <label for="sim_Contract">Offer Contract Term</label>
+                <select id="sim_Contract">
+                  <option value="Month-to-month">Keep Month-to-month</option>
+                  <option value="One year">Upgrade to 1-Year Plan</option>
+                  <option value="Two year">Upgrade to 2-Year Plan</option>
+                </select>
+              </div>
+              <div class="input-col">
+                <label for="sim_PaymentMethod">Switch Payment Method</label>
+                <select id="sim_PaymentMethod">
+                  <option value="Electronic check">Electronic Check</option>
+                  <option value="Credit card (automatic)">Credit Card (Auto-Pay)</option>
+                  <option value="Bank transfer (automatic)">Bank Transfer (Auto-Pay)</option>
+                  <option value="Mailed check">Mailed Check</option>
+                </select>
+              </div>
+              <div class="input-col">
+                <label for="sim_OnlineSecurity">Include Free Online Security?</label>
+                <select id="sim_OnlineSecurity">
+                  <option value="Yes">Yes — Include Free</option>
+                  <option value="No">No</option>
+                  <option value="No internet service">Not Applicable (No Internet)</option>
+                </select>
+              </div>
+              <div class="input-col">
+                <label for="sim_TechSupport">Include Free Priority Support?</label>
+                <select id="sim_TechSupport">
+                  <option value="Yes">Yes — Include Free</option>
+                  <option value="No">No</option>
+                  <option value="No internet service">Not Applicable (No Internet)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="slider-field mt-10">
+              <div class="slider-top">
+                <label for="sim_MonthlyCharges">New Promotional Monthly Price</label>
+                <span class="slider-pill" id="simBillLabel">$80.00/mo</span>
+              </div>
+              <input type="range" id="sim_MonthlyCharges" min="18" max="125" step="0.5" value="80" />
+            </div>
+          </div>
+
+          <div class="sim-actions">
+            <button type="button" class="btn btn-primary" id="btnRunSimulation">Calculate Offer Impact</button>
+            <button type="button" class="btn btn-outline" id="btnApplyBestToStudio">Apply Custom Offer to Customer</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <h2>Best Ways to Keep This Customer</h2>
+            <p>Ranked from lowest cancellation risk to highest — showing estimated yearly revenue saved after promo cost.</p>
+          </div>
+          <div id="simStrategiesList" class="offer-cards-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 3: BULK CUSTOMER LIST (DAILY MANAGER CALL QUEUE)               -->
+    <!-- ================================================================== -->
+    <section id="tab-batch" class="tab-panel" role="tabpanel" hidden>
+      <div class="card">
+        <div class="bulk-top">
+          <div>
+            <h2>Bulk Customer Health Check &amp; Outreach Queue</h2>
+            <p class="sub-p">Upload your subscriber list (or run a 100-customer sample) to immediately see who needs a retention call today.</p>
+          </div>
+          <div class="bulk-btns">
+            <button type="button" class="btn btn-primary" id="btnRunSampleBatch">
+              ⚡ Load 100-Customer Sample List
+            </button>
+            <label class="btn btn-outline file-btn">
+              📂 Upload Your Customer CSV
+              <input type="file" id="batchCsvInput" accept=".csv" hidden />
+            </label>
+            <button type="button" class="btn btn-outline" id="btnDownloadBatchCsv" disabled>
+              ⬇ Export Results CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Business Manager KPI Summary -->
+        <div class="kpi-strip">
+          <div class="kpi-tile">
+            <span>Customers Checked</span>
+            <strong id="bTotalCust">--</strong>
+          </div>
+          <div class="kpi-tile danger">
+            <span>Need Retention Call Today</span>
+            <strong id="bFlaggedCust">--</strong>
+          </div>
+          <div class="kpi-tile danger">
+            <span>Monthly Revenue at Risk</span>
+            <strong id="bMonthlyRisk">$--</strong>
+          </div>
+          <div class="kpi-tile warning">
+            <span>Yearly Revenue at Risk</span>
+            <strong id="bAnnualRisk">$--</strong>
+          </div>
+          <div class="kpi-tile info">
+            <span>Paying Above Fair Price</span>
+            <strong id="bOverpaying">--</strong>
+          </div>
+        </div>
+
+        <!-- 4 Customer Group Cards -->
+        <div id="batchPersonaGrid" class="persona-summary-grid"></div>
+
+        <!-- Priority Call Table -->
+        <div class="table-controls">
+          <input type="search" id="batchFilterInput" placeholder="🔍 Search by Customer ID, Group, or 'Needs Call'..." />
+          <span class="muted-note">Sorted with highest-risk customers at the top so your team knows who to contact first.</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Time With Us</th>
+                <th>Current Bill</th>
+                <th>Fair Price</th>
+                <th>Price Difference</th>
+                <th>Cancel Risk</th>
+                <th>Status</th>
+                <th>Customer Group</th>
+                <th>Suggested Care</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="batchTableBody">
+              <tr><td colspan="10" class="empty-cell">Click <strong>"Load 100-Customer Sample List"</strong> or upload a CSV file to generate your priority call list.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- TAB 4: SYSTEM ACCURACY & TECHNICAL REPORTS (FOR STAKEHOLDERS)      -->
+    <!-- ================================================================== -->
+    <section id="tab-benchmarks" class="tab-panel" role="tabpanel" hidden>
+      <div class="card mb-16">
+        <div class="bulk-top">
+          <div>
+            <h2>System Accuracy, Model Comparisons &amp; Mobile Export</h2>
+            <p class="sub-p">Behind-the-scenes validation across 15 tested algorithms (80% training / 20% holdout test data) for technical review.</p>
+          </div>
+          <div class="bulk-btns">
+            <div class="subtab-pills">
+              <button type="button" class="subtab active" data-bench="classification">Churn Models (5)</button>
+              <button type="button" class="subtab" data-bench="regression">Pricing Models (5)</button>
+              <button type="button" class="subtab" data-bench="clustering">Grouping Models (5)</button>
+            </div>
+            <a href="./bundle.json" download="mobile_model_bundle.json" class="btn btn-outline btn-sm">⬇ Offline Mobile App Bundle</a>
+          </div>
+        </div>
+        <div id="benchmarkTableContainer" class="table-scroll"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2>Visual Analysis &amp; Accuracy Charts</h2>
+          <p>Click any chart below to view full screen.</p>
+        </div>
+        <div id="figuresGalleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native <dialog> Full-Screen Chart Viewer -->
+  <dialog id="figureDialog" class="modal-dialog">
+    <div class="modal-head">
+      <h3 id="dialogFigTitle">Chart Preview</h3>
+      <button type="button" class="btn btn-outline btn-sm" id="btnCloseFigDialog">Close ✕</button>
+    </div>
+    <div class="modal-body-img">
+      <img id="dialogFigImg" src="" alt="Visual Chart" />
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>

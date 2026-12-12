@@ -1,0 +1,474 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{balance}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{coverblue}{HTML}{1E4E8C}
+\definecolor{coverdark}{HTML}{1E293B}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+% Balanced float spacing & IEEE column packing for strict 6-page compliance
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\floatsep}{4pt plus 2pt minus 2pt}
+\setlength{\intextsep}{4pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{4pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{1pt}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.90}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\renewcommand{\dblfloatpagefraction}{0.85}
+
+\begin{document}
+
+% ==================== UNIVERSITY COVER PAGE ====================
+\begin{titlepage}
+\thispagestyle{empty}
+
+%-- Outer rounded border --%
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[
+    rounded corners=12pt,
+    line width=1.5pt,
+    color=coverblue
+  ]
+    ([xshift=1cm,yshift=-1cm]current page.north west)
+    rectangle
+    ([xshift=-1cm,yshift=1cm]current page.south east);
+\end{tikzpicture}
+
+\centering
+\vspace*{0.2cm}
+
+{\Large\bfseries\color{coverdark}
+Bangladesh University of Business and Technology\\[0.25cm]
+}
+
+\includegraphics[width=4.2cm]{figures/bubt_logo.png}\\[0.25cm]
+
+%-- Blue label box --%
+\begin{tikzpicture}
+  \draw[
+    rounded corners=6pt,
+    line width=1pt,
+    color=coverblue
+  ]
+  (0,0) rectangle (6.2cm,0.9cm);
+
+  \node at (3.1cm,0.45cm)
+  {\large\textbf{\color{coverdark}PROJECT REPORT}};
+\end{tikzpicture}
+
+\vspace{0.35cm}
+
+%-- Project title (centered) --%
+{\large\bfseries\color{coverdark}
+CustomerLens: A Leak-Free Multi-Paradigm Machine Learning and\\
+Explainable AI Framework for Telecom Churn Retention,\\
+Fair-Tariff Auditing, and Subscriber Segmentation\par
+}
+
+\vspace{0.35cm}
+
+%-- Course details (edit Course Title / Course Code if needed) --%
+\begin{flushleft}
+\hspace{1.4cm}
+\color{coverdark}
+\begin{tabular}{@{}l@{\hspace{0.5em}}c@{\hspace{0.5em}}l@{}}
+\textbf{Project Type}   & : & Final Course Project (IEEE Format Report \& Web Application) \\[0.15cm]
+\textbf{Course Title}   & : & Machine Learning Lab \\[0.15cm]
+\textbf{Course Code}    & : & CSE 404 \\
+\end{tabular}
+\end{flushleft}
+
+\vspace{0.15cm}
+
+%-- Submitted By table --%
+\begin{flushleft}
+\hspace{0.8cm}{\color{coverblue}\textbf{Submitted By:}}\\[0.18cm]
+
+\begingroup
+\renewcommand{\arraystretch}{1.55}
+\begin{center}
+{\color{coverdark}
+\begin{tabular}{|p{4.8cm}|p{3.6cm}|>{\centering\arraybackslash}m{2.0cm}|>{\centering\arraybackslash}m{2.0cm}|}
+\hline
+{\textbf{\color{coverblue}Name}} & {\textbf{\color{coverblue}ID}} & {\textbf{\color{coverblue}INTAKE}} & {\textbf{\color{coverblue}Section}} \\
+\hline
+Tasnin Adiba Orny  & 20245103002 & \multirow{5}{*}{\color{coverdark}53} & \multirow{5}{*}{\color{coverdark}04} \\
+\cline{1-2}
+Khademul Islam     & 20245103126 & & \\
+\cline{1-2}
+Halima Afroz Barna & 20245103138 & & \\
+\cline{1-2}
+Main Uddin         & 20245103140 & & \\
+\cline{1-2}
+Md Emon Hossain    & 20245103161 & & \\
+\hline
+\end{tabular}
+}
+\end{center}
+\endgroup
+
+\vspace{0.2cm}
+
+\hspace{0.8cm}\begin{minipage}{0.88\textwidth}
+{\color{coverblue}\textbf{Submitted To:}}\\[0.12cm]
+{\color{coverdark}\textbf{Md. Ashiqur Rahman}}\\[0.05cm]
+{\color{coverdark}\textit{Assistant Professor\\Department of Computer Science and Engineering, BUBT}}
+\end{minipage}
+
+\end{flushleft}
+
+\vfill
+
+{\large
+\textbf{\color{coverdark}Date of Submission :}
+\color{coverdark} December 13, 2026
+}
+
+\vspace{0.25cm}
+
+\end{titlepage}
+\setcounter{page}{1}
+% ===============================================================
+
+
+\title{CustomerLens: A Leak-Free Multi-Paradigm Machine Learning and Explainable AI Framework for Telecom Churn Retention, Fair-Tariff Auditing, and Subscriber Segmentation}
+
+% Team author block (IEEE shared-affiliation conference format)
+\author{
+\IEEEauthorblockN{Md Emon Hossain, Tasnin Adiba Orny, Md. Khademul Islam, Halima Afroz Barna, and Main Uddin}
+\IEEEauthorblockA{\textit{Department of Computer Science and Engineering}\\
+\textit{Bangladesh University of Business and Technology (BUBT)}, Dhaka, Bangladesh\\
+Email: \{emone978, tasninorny, mdkhademul04, halimaafroz664, mainuddin6053\}@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+\textbf{CustomerLens} is an end-to-end, explainable multi-paradigm machine learning framework and deployed Software-as-a-Service (SaaS) web application for telecommunications subscriber retention, fair-tariff billing verification, and behavioral customer segmentation. Existing studies on the public IBM Telco Customer Churn benchmark ($n = 7{,}043$) predominantly address attrition as an isolated black-box classification task, frequently suffer from pre-split synthetic oversampling leakage or redundant dummy-variable collinearity that distorts post-hoc explanations, omit regression-based billing fairness auditing, and rarely translate predictions into jargon-free operational software. To bridge these gaps, CustomerLens executes a comprehensive initial dataset audit followed by a strictly leak-free preprocessing pipeline---applying Pearson $\chi^2$ feature pruning, $1.5\times\text{IQR}$ outlier inspection, collinearity-free one-hot encoding yielding $22$ full-rank predictors, and training-only median imputation and $z$-score standardization---prior to an $80\%$ training ($5{,}634$) and $20\%$ holdout test ($1{,}409$) partition. Across this unified split, $15$ algorithms implemented entirely from first principles in NumPy ($5$ Classification, $5$ Regression, and $5$ unsupervised Clustering models) are benchmarked side-by-side alongside Receiver Operating Characteristic (ROC) curves and game-theoretic SHapley Additive exPlanations (SHAP). On the $20\%$ holdout set, our validation-tuned \textbf{Random Forest} ($60$ CART trees, $t^* = 0.38$) wins Classification with $79.06\%$ Accuracy, $F_1 = 0.6299$, and $\text{ROC-AUC} = 0.8455$; \textbf{Ridge Regression} ($\alpha = 0.5$) wins fair-tariff Regression with $\text{MAE} = \$0.81$, $\text{RMSE} = \$1.06$, and $R^2 = 0.9987$; and \textbf{K-Means} ($K = 4$, K-Means++) wins unsupervised Clustering with $0.4744$ train and $0.4606$ holdout Silhouette scores, isolating a short-tenure high-spend fiber cohort exhibiting $48.4\%$ attrition. All three winning models and live dual-SHAP waterfalls power a sub-$40\,\text{ms}$ web application featuring counterfactual retention-offer ROI simulation and bulk CRM queue scoring.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Telecom Customer Churn, From-Scratch Machine Learning, Fair-Tariff Regression, K-Means Segmentation, ROC-AUC, Explainable AI (SHAP), Decision-Support Web Application.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Telecommunications operators compete in heavily saturated subscription markets where acquiring a new subscriber costs five to seven times more than retaining an existing customer~\cite{ahmad2019bigdata, ali2026marketing}. Even modest monthly attrition compounds into severe annual revenue loss while eroding Customer Lifetime Value (CLV). Traditional retention programs apply blanket promotional discounts indiscriminately across the subscriber base, wasting budgets on loyal accounts while failing to resolve specific service or pricing grievances driving high-value subscribers away~\cite{ullah2019rf, wu2021integrated}.
+
+Practical adoption of machine learning in frontline Customer Relationship Management (CRM) remains hindered by four structural limitations. First, churn classification, tariff pricing diagnostics, and customer segmentation are typically modeled in isolation: knowing \emph{that} a subscriber carries a $72\%$ cancellation probability is far more actionable when paired with whether they are overpaying relative to their active service bundle (\emph{regression}) and which lifecycle cohort they belong to (\emph{clustering}). Second, nonlinear ensembles remain opaque black boxes unless paired with faithful, instance-level feature attributions such as SHAP~\cite{lundberg2017shap, gaddamwar2026xai}. Third, forensic benchmark audits reveal widespread methodological flaws---including pre-split oversampling leakage and unaddressed algebraic collinearity among conditional service dummies---that inflate offline metrics while corrupting SHAP rankings~\cite{roy2026audit}. Fourth, most academic pipelines stop inside static notebooks rather than equipping non-technical managers with live intervention simulators.
+
+% Placed in Section I so LaTeX floats Table I to the top of Page 2 directly above Section II (Literature Review)
+\begin{table*}[t]
+\centering
+\caption{Comparison of Existing Telecom Churn \& Segmentation Studies Against CustomerLens}
+\label{tab:lit_review}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Study} & \textbf{Dataset ($n$)} & \textbf{ML Paradigms Covered} & \textbf{Top Reported Metric} & \textbf{Explainability / App} & \textbf{Key Gap Addressed by CustomerLens} \\
+\midrule
+Ullah \emph{et al.} (2019)~\cite{ullah2019rf} & South Asian Telco & Clf. (RF) + Churner K-Means & Acc: $88.63\%$ & Info. Gain / No App & Clusters \emph{only} churners; no billing regression or SHAP. \\
+Ahmad \emph{et al.} (2019)~\cite{ahmad2019bigdata} & SyriaTel Big Data & Clf. (DT, RF, GBM, XGB) & $\text{AUC}: 0.933$ (SNA) & Global rank / No App & Requires private call-graph logs; no local XAI or UI. \\
+Wu \emph{et al.} (2021)~\cite{wu2021integrated} & IBM Telco ($7{,}043$) & Clf. (AdaBoost/RF) + K-Means & Acc: $77.19\%$, $F_1: 0.6311$ & Bayesian LR / No App & Uses SMOTE; lacks local SHAP, tariff regression, \& UI. \\
+Lalwani \emph{et al.} (2022)~\cite{lalwani2022computing} & IBM Telco ($7{,}043$) & Clf. only (GSA + Boosting) & Acc: $81.71\%$, $\text{AUC}: 0.84$ & Black-box / No App & Classification-only; zero local XAI, clustering, or app. \\
+Asif \emph{et al.} (2025)~\cite{asif2025xai} & Large Telco ($>2\text{M}$) & Clf. only (TriBoost Ensemble) & $F_1: 0.9025$ (SMOTE) & SHAP+LIME / No App & No fair-price regression, clustering benchmark, or UI. \\
+Ali \emph{et al.} (2026)~\cite{ali2026marketing} & IBM Telco ($7{,}043$) & Clf. (CatBoost) + K-Means ($K{=}3$) & Acc: $77.68\%$, $\text{AUC}: 0.8403$ & Global SHAP / Streamlit & Drops $33$ rows; library-only; no tariff audit or What-If. \\
+Gaddamwar (2026)~\cite{gaddamwar2026xai} & IBM Telco ($7{,}043$) & Clf. only (LR, RF, XGB, LGBM) & Acc: $78.42\%$, $\text{AUC}: 0.8411$ & Global+Local SHAP / No & Conceptual CRM design only; no regression/clustering. \\
+Roy (2026)~\cite{roy2026audit} & IBM Telco ($7{,}043$) & Forensic Clf. Leakage Audit & Clean RF Acc: $78.77\%$ & TreeSHAP audit / No App & Diagnostic audit only; exposes SMOTE \& TC pitfalls. \\
+\midrule
+\textbf{CustomerLens (Ours)} & \textbf{IBM Telco ($7{,}043$)} & \textbf{Clf. (5) + Reg. (5) + Clust. (5)} & \textbf{Acc: $79.06\%$, $\text{AUC}: 0.8455$} & \textbf{Dual SHAP + SaaS App} & \textbf{15 from-scratch models, leak-free, tariff audit + live UI.} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+To address these challenges, we present \textbf{CustomerLens} with four key contributions:
+\begin{enumerate}
+    \item \textbf{Diagnostic Audit \& Leak-Free Pipeline:} We formalize a zero-leakage preprocessing workflow on the $7{,}043$-record IBM Telco dataset, pruning uninformative attributes via Pearson $\chi^2$ testing, eliminating seven algebraically redundant conditional service dummies to achieve full column rank ($22/22$), and fitting imputers and scalers strictly on the $80\%$ training fold.
+    \item \textbf{15 From-Scratch Multi-Paradigm Benchmark:} We implement and verify $15$ algorithms from mathematical first principles in NumPy across Classification ($5$), Regression ($5$), and unsupervised Clustering ($5$) on a consistent $80\%/20\%$ split.
+    \item \textbf{Dual Explainable AI (ROC-AUC \& SHAP):} Alongside threshold-independent ROC-AUC comparison, we compute global beeswarm and local single-subscriber SHAP waterfalls for \emph{both} churn probability and itemized monthly dollar bills ($\$/\text{month}$).
+    \item \textbf{Operational SaaS Web Application:} We deploy all three winning models in a jargon-free FastAPI and serverless browser web app supporting real-time customer triage, What-If retention offer ROI simulation, and bulk CSV outreach queues.
+\end{enumerate}
+
+\section{Literature Review}
+Table~\ref{tab:lit_review} compares representative telecom churn and segmentation studies against CustomerLens. Ullah \emph{et al.}~\cite{ullah2019rf} established Random Forest superiority for telecom churn classification and clustered predicted churners via K-Means, while Ahmad \emph{et al.}~\cite{ahmad2019bigdata} demonstrated tree-ensemble gains on SyriaTel Spark logs. On the public IBM Telco benchmark ($n=7{,}043$), Wu \emph{et al.}~\cite{wu2021integrated} paired SMOTE-balanced classifiers with Bayesian Logistic Regression factor weights and K-Means ($77.19\%$ accuracy, $F_1 = 0.6311$), whereas Lalwani \emph{et al.}~\cite{lalwani2022computing} combined Gravitational Search feature selection with boosting on an $80/20$ split ($\text{ROC-AUC} = 0.84$). Recent Explainable AI works by Asif \emph{et al.}~\cite{asif2025xai} and Gaddamwar~\cite{gaddamwar2026xai} applied SHAP to ensemble classifiers ($\text{AUC} = 0.8411$ on IBM Telco), and Ali \emph{et al.}~\cite{ali2026marketing} combined CatBoost ($\text{Accuracy} = 77.68\%$, $\text{ROC-AUC} = 0.8403$) with $K=3$ K-Means value tiers in Streamlit. Notably, Roy~\cite{roy2026audit} audited $1{,}200$ IBM Telco fits, proving that papers claiming $95\text{--}99\%$ accuracy suffer from pre-split SMOTE contamination ($+13.11\text{ pp}$ artificial $F_1$ inflation) and showing that $\texttt{TotalCharges} \approx \texttt{tenure} \times \texttt{MonthlyCharges}$ ($R^2 = 0.9991$) introduces severe algebraic redundancy.
+
+% Placed in Section II so LaTeX floats Fig. 1 to the top of Page 3 directly alongside Section III (Methodology)
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig07_system_architecture.jpg}
+\caption{End-to-end leak-free \textbf{CustomerLens} system architecture spanning initial audit, collinearity-free preprocessing, strict $80/20$ split, $15$ from-scratch models across Classification, Regression, and Clustering, dual SHAP explainability, and deployed SaaS Web Application.}
+\label{fig:arch}
+\end{figure*}
+
+\textbf{Identified Gaps and How CustomerLens Excels:} Prior works leave four gaps: (1) \emph{Fragmented Scope:} none unify churn classification, fair-tariff billing regression, and multi-algorithm unsupervised clustering on one leak-free split; (2) \emph{Unbenchmarked Clustering \& Library Wrappers:} segmentation papers fix K-Means without comparing density, hierarchical, or heuristic clusterers on unseen test data, and rely solely on library wrappers; (3) \emph{Leakage \& Dummy Collinearity:} pre-split SMOTE, deleting zero-tenure accounts, or retaining duplicate ``No service'' dummies distorts generalization and SHAP credit; and (4) \emph{No Counterfactual Offer Tooling:} existing apps lack overcharge detection and interactive retention ROI simulation. CustomerLens closes all four gaps while exceeding leak-free IBM Telco accuracy ($79.06\%$) and ROC-AUC ($0.8455$) benchmarks~\cite{wu2021integrated, gaddamwar2026xai, ali2026marketing, lalwani2022computing}.
+
+\section{Methodology}
+Fig.~\ref{fig:arch} depicts the six-stage CustomerLens architecture.
+
+\subsection{Initial Dataset Audit and Leak-Free Preprocessing}
+The IBM Telco dataset~\cite{ibm_telco} comprises $n = 7{,}043$ subscribers across $21$ columns. Our Step~0 audit confirmed: (i) $0$ explicit nulls, alongside $11$ whitespace $\texttt{TotalCharges}$ strings belonging to brand-new subscribers ($\texttt{tenure} = 0$, $\texttt{Churn} = \text{No}$); (ii) $0$ duplicate $\texttt{customerID}$s and $0$ duplicate columns, with $22$ distinct accounts sharing identical $1$-month starter plans (retained); and (iii) $5{,}174$ ($73.46\%$) active vs.\ $1{,}869$ ($26.54\%$) churned subscribers ($1:2.77$).
+
+In Step~1, we drop $\texttt{customerID}$ and run a from-scratch Pearson $\chi^2 = \sum (O_{ij}-E_{ij})^2/E_{ij}$ independence test against $\texttt{Churn}$, dropping $\texttt{gender}$ ($\chi^2 = 0.48, p = 0.4866$) while retaining $\texttt{PhoneService}$ ($+\$20/\text{mo}$ regression tariff). As illustrated in the Seaborn boxplots (Fig.~\ref{fig:iqr}), a from-scratch $1.5\times\text{IQR}$ audit across $\texttt{tenure}$ ($[ -60.0, 124.0 ]\,\text{mo}$), $\texttt{MonthlyCharges}$ ($[ -43.6, 171.4 ]\,\$$), and $\texttt{TotalCharges}$ ($[ -4{,}683, 8{,}875 ]\,\$$) verified $0$ extreme numeric outliers requiring winsorization. Binary columns map to $\{0,1\}$. In multi-category one-hot encoding, we prune seven exact algebraic duplicate indicators (\texttt{MultipleLines\_\allowbreak No phone service} and six \texttt{*\_\allowbreak No internet service} columns) to produce a full-rank $22$-feature matrix ($\text{rank} = 22/22$), ensuring clean linear conditioning and uncorrupted SHAP attributions.
+
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=0.94\columnwidth]{figures/fig01_preprocessing_iqr_boxplots.jpg}
+\caption{Step~1 Seaborn $1.5\times\text{IQR}$ numeric distribution and outlier audit confirming zero extreme outliers across $\texttt{tenure}$, $\texttt{MonthlyCharges}$, and $\texttt{TotalCharges}$.}
+\label{fig:iqr}
+\end{figure}
+
+\subsection{Strict 80/20 Split and Task-Specific Target Isolation}
+Before fitting any statistics, records are split into an $80\%$ training fold ($n_{\text{tr}} = 5{,}634$) and $20\%$ holdout fold ($n_{\text{te}} = 1{,}409$, seed $42$, stratified on $\texttt{Churn}$). Both $\texttt{ScratchMedianImputer}$ (imputing the $11$ blank $\texttt{TotalCharges}$ values) and $\texttt{ScratchStandardScaler}$ ($z = (x - \mu_{\text{tr}})/\sigma_{\text{tr}}$) fit strictly on $n_{\text{tr}}$. Targets are isolated per task: (i) \textbf{Classification ($d{=}22$):} target $\texttt{Churn} \in \{0,1\}$, tuning probability cutoffs $t^* \in [0.15, 0.85]$ on an internal $80/20$ sub-split of $n_{\text{tr}}$ to maximize $F_1$ without SMOTE distortion; (ii) \textbf{Regression ($d{=}20$):} target $\texttt{MonthlyCharges}$ ($\$$), excluding $\texttt{Churn}$ and $\texttt{TotalCharges}$ to prevent $\texttt{tenure}\times\texttt{MonthlyCharges}$ leakage; and (iii) \textbf{Clustering ($d{=}3$, $y{=}\text{None}$):} unsupervised standardized [\texttt{tenure}, \texttt{Monthly\allowbreak Charges}, \texttt{Total\allowbreak Charges}], withholding \texttt{Churn} strictly for post-hoc persona profiling.
+
+\subsection{15 From-Scratch Algorithms and ROC-AUC / SHAP Math}
+All $15$ models were coded in pure NumPy ($<10^{-10}$ parity vs.\ \texttt{scikit-learn}):
+\begin{itemize}
+    \item \textbf{Classification (5):} $L_2$-\emph{Logistic Regression} ($\hat{p}=\sigma(\mathbf{x}^\top\mathbf{w}+b)$); inverse-distance \emph{KNN} ($K=25$); \emph{Gaussian Naive Bayes}; Gini \emph{CART Decision Tree} ($d_{\max}=6$); and \emph{Random Forest}~\cite{breiman2001rf} ($B=60$ bagged, $\sqrt{d}$-subsampled CART trees compiled into flat NumPy arrays for $30\times$ faster SHAP inference).
+    \item \textbf{Regression (5):} \emph{Simple Linear} (\texttt{tenure}); degree-$5$ \emph{Polynomial} (\texttt{tenure}); pseudoinverse \emph{Multiple Linear OLS}; closed-form $L_2$ \emph{Ridge Regression}~\cite{hoerl1970ridge} ($(\mathbf{X}^\top\mathbf{X}+\alpha\mathbf{I}_0)\hat{\mathbf{w}}=\mathbf{X}^\top\mathbf{y}$, $\alpha=0.5$); and MSE \emph{CART Tree Regressor} ($d_{\max}=10$).
+    \item \textbf{Clustering (5):} \emph{Simple Cluster-Seeking} ($T=2.15$); farthest-first \emph{Maximin} ($\theta=0.55$); \emph{K-Means} ($K=4$, probabilistic $D^2$ \emph{K-Means++} seeding~\cite{arthur2007kmeanspp}); density-based \emph{DBSCAN} ($\varepsilon=0.16, \text{minPts}=35$); and \emph{Hierarchical Ward} linkage ($K=4$).
+\end{itemize}
+
+\begin{table}[!tb]
+\centering
+\caption{Holdout Classification Comparison ($20\%$ Test Set, $n = 1{,}409$)}
+\label{tab:clf_results}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Algorithm (From-Scratch)} & $t^*$ & \textbf{Acc.} & \textbf{Prec.} & \textbf{Rec.} & $\mathbf{F_1}$ & \textbf{AUC} & \textbf{Time} \\
+\midrule
+\textbf{Random Forest (60 Trees)} & \textbf{0.38} & \textbf{0.7906} & \textbf{0.5934} & 0.6711 & \textbf{0.6299} & \textbf{0.8455} & 1.270s \\
+Logistic Regression ($L_2$) & 0.26 & 0.7381 & 0.5041 & \textbf{0.8235} & 0.6254 & 0.8420 & 0.264s \\
+Gaussian Naive Bayes & 0.70 & 0.7559 & 0.5292 & 0.7273 & 0.6126 & 0.8272 & 0.001s \\
+Decision Tree (CART, $d{=}6$) & 0.28 & 0.7353 & 0.5009 & 0.7861 & 0.6119 & 0.8263 & 0.044s \\
+KNN ($K{=}25$, Dist.-Wtd.) & 0.32 & 0.7133 & 0.4758 & 0.7888 & 0.5936 & 0.8220 & \textbf{0.0003s} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=0.88\columnwidth]{figures/fig02_classification_confusion_matrices.jpg}
+\caption{Seaborn confusion matrix heatmaps across all five from-scratch classifiers on the $20\%$ holdout set ($n=1{,}409$).}
+\label{fig:cm}
+\end{figure}
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=0.90\columnwidth]{figures/fig03_classification_metrics_and_roc.jpg}
+\caption{Grouped holdout classification metrics (left) and overlaid ROC curves (right) with Random Forest reaching $\text{AUC}=0.8455$.}
+\label{fig:roc}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig04_shap_churn_global_and_local.jpg}
+\caption{Churn SHAP explainability for Random Forest: (left) global holdout beeswarm summary; (right) local waterfall explaining an individual high-risk Fiber subscriber.}
+\label{fig:shap_clf}
+\end{figure*}
+
+Classifiers are compared via Accuracy, Precision, Recall, $F_1 = 2\text{TP}/(2\text{TP}+\text{FP}+\text{FN})$, training runtime, and threshold-independent trapezoidal ROC-AUC:
+\begin{equation}
+\text{ROC-AUC} = \sum_{k=1}^{L-1} \frac{\text{TPR}_{k+1} + \text{TPR}_{k}}{2}\bigl(\text{FPR}_{k+1} - \text{FPR}_{k}\bigr),
+\label{eq:auc}
+\end{equation}
+where $\text{TPR} = \text{TP}/(\text{TP}+\text{FN})$ and $\text{FPR} = \text{FP}/(\text{FP}+\text{TN})$. Regressors are evaluated via $\text{MAE}$, $\text{MSE}$, $\text{RMSE}$, and $R^2 = 1 - \sum(y_i-\hat{y}_i)^2/\sum(y_i-\bar{y})^2$, while clusterers are evaluated on \emph{both} $80\%$ train and $20\%$ holdout partitions via Silhouette $s(i) = (b(i)-a(i))/\max(a(i),b(i))$, Davies--Bouldin, and Calinski--Harabasz indices. Local and global explainability apply additive Shapley attributions~\cite{lundberg2017shap}:
+\begin{equation}
+f(\mathbf{x}) = \phi_0 + \sum_{j=1}^{M} \phi_j(\mathbf{x}), \quad \phi_0 = \mathbb{E}[f(\mathbf{X}_{\text{bg}})],
+\label{eq:shap}
+\end{equation}
+decomposing each subscriber's churn risk and expected monthly tariff ($\$$) into exact feature-level contributions.
+
+\section{Results and Analysis}
+
+\subsection{Classification Benchmark, ROC Curves, and Churn SHAP}
+Table~\ref{tab:clf_results} reports $20\%$ holdout metrics across all five from-scratch classifiers. \textbf{Random Forest ($t^*=0.38$)} is the unanimous winner, ranking \#1 in Accuracy ($79.06\%$), Precision ($59.34\%$), $F_1$-Score ($0.6299$), and $\text{ROC-AUC}$ ($0.8455$) in $1.27\,\text{s}$.
+
+
+As shown in the Seaborn confusion matrices (Fig.~\ref{fig:cm}) and overlaid ROC curves (Fig.~\ref{fig:roc}), validation threshold tuning shifts $t^*$ from $0.50$ to $0.38$ under the $26.54\%$ churn prior, matching the theoretical $F_1$ optimum in~\cite{roy2026audit}. Although Logistic Regression ($t^*=0.26$, $\text{AUC}=0.8420$) yields higher recall ($82.35\%$), it triggers $303$ false alarms versus only $172$ for Random Forest ($\text{TN}=863, \text{TP}=251, \text{FN}=123$), cutting wasted retention incentives by $43.2\%$ while surpassing single CART ($\text{AUC}=0.8263$), Gaussian NB ($0.8272$), and KNN ($0.8220$).
+
+Fig.~\ref{fig:shap_clf} details global and local SHAP churn attributions. Globally, \texttt{InternetService\_\allowbreak Fiber optic} ($\text{mean }|\phi|=0.0702$), short \texttt{tenure} ($0.0658$), low cumulative \texttt{TotalCharges} ($0.0475$), absence of \texttt{Contract\_\allowbreak Two year} ($0.0369$), elevated \texttt{MonthlyCharges} ($0.0270$), and manual \texttt{Electronic check} ($0.0239$) dominate attrition, while \texttt{OnlineSecurity\_\allowbreak Yes} ($0.0115$) and \texttt{TechSupport\_\allowbreak Yes} ($0.0107$) act as protective retention anchors. Locally (Fig.~\ref{fig:shap_clf}, right), waterfall bars decompose how a $2$-month Fiber subscriber without security add-ons is pushed from the $\phi_0 = 27.6\%$ prior up to high risk, exposing exact contract and bundle levers for targeted CRM intervention.
+
+\begin{table}[!tb]
+\centering
+\caption{Holdout Fair-Tariff Regression Comparison ($n = 1{,}409$)}
+\label{tab:reg_results}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Algorithm (From-Scratch)} & \textbf{MAE (\$)} & \textbf{MSE ($\mathbf{\$^2}$)} & \textbf{RMSE (\$)} & $\mathbf{R^2}$ & \textbf{Time} \\
+\midrule
+\textbf{Ridge Regression ($\alpha{=}0.5$)} & \textbf{0.8087} & \textbf{1.1191} & \textbf{1.0579} & \textbf{0.998718} & 0.0006s \\
+Multiple Linear (OLS) & 0.8093 & 1.1198 & 1.0582 & 0.998717 & 0.0048s \\
+Decision Tree Reg. ($d{=}10$) & 1.1402 & 2.8003 & 1.6734 & 0.996791 & 0.1238s \\
+Polynomial (\texttt{tenure}, $d{=}5$) & 24.8622 & 829.956 & 28.8090 & 0.049033 & 0.0013s \\
+Simple Linear (\texttt{tenure}) & 24.9071 & 832.181 & 28.8475 & 0.046484 & \textbf{0.0001s} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=0.86\columnwidth]{figures/fig05_regression_comparison_and_residuals.jpg}
+\caption{Regression error bars, actual-vs.-predicted fit ($R^2=0.9987$), and zero-centered Gaussian residual diagnostics ($\sigma \approx \$1.06$).}
+\label{fig:reg_diag}
+\end{figure}
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=0.88\columnwidth]{figures/fig05b_shap_regression_global_and_local.jpg}
+\caption{Billing SHAP beeswarm and local tariff waterfall recovering exact service add-on pricing ($\$/\text{month}$).}
+\label{fig:reg_shap}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.77\textwidth]{figures/fig06_clustering_comparison_and_profiles.jpg}
+\caption{All five unsupervised clustering partitions (top) and winning K-Means ($K=4$) Seaborn persona heatmap and post-hoc churn rates (bottom).}
+\label{fig:clu}
+\end{figure*}
+
+\subsection{Regression Benchmark and Fair-Tariff SHAP Audit}
+Table~\ref{tab:reg_results} evaluates all five regressors on $\texttt{MonthlyCharges}$ ($\$$). Univariate \emph{Simple Linear} ($R^2 = 0.0465$) and \emph{Polynomial} ($d=5$, $R^2 = 0.0490$) fits on $\texttt{tenure}$ prove that tenure alone explains $<5\%$ of bill variance. Across the $20$ clean service features, \textbf{Ridge Regression ($\alpha=0.5$)} wins every metric ($\text{MAE} = \$0.8087$, $\text{MSE} = 1.1191\,\$^2$, $\text{RMSE} = \$1.0579$, $R^2 = 0.998718$) in $0.6\,\text{ms}$.
+
+
+Fig.~\ref{fig:reg_diag} and Fig.~\ref{fig:reg_shap} confirm zero-centered Gaussian residuals ($\pm\$1.06$) while Billing SHAP reconstructs the exact implicit rate card: Fiber Optic ($+\$24.92/\text{mo}$), No Internet ($-\$25.08/\text{mo}$), Phone Service ($+\$20.06/\text{mo}$), Streaming TV/Movies ($+\$9.95\text{--}\$9.98/\text{mo}$), and Security, Backup, Device Protection, Tech Support, and Multi-Line add-ons ($+\$4.98\text{--}\$5.03/\text{mo}$). Any account with $\Delta_{\text{bill}} = y_{\text{actual}} - \hat{y}_{\text{Ridge}} > +\$2.50/\text{mo}$ is automatically flagged for fair-price realignment.
+
+\subsection{Unsupervised Clustering Benchmark and Persona Profiles}
+Table~\ref{tab:clu_results} benchmarks all five unsupervised clusterers on scaled [\texttt{tenure}, \texttt{Monthly\allowbreak Charges}, \texttt{Total\allowbreak Charges}]. \textbf{K-Means ($K=4$, K-Means++)} ranks \#1 across Train Silhouette ($0.4744$), unseen $20\%$ Test Silhouette ($0.4606$), Davies--Bouldin ($0.7040$), and Calinski--Harabasz ($7{,}748.3$). Conversely, DBSCAN discards $1{,}194$ ($21.2\%$) accounts as noise and cannot assign unseen subscribers natively, while Ward ($0.3973$), Cluster-Seeking ($0.4443$), and Maximin ($0.2872$) yield weaker separation.
+
+\begin{table}[!tb]
+\centering
+\caption{Unsupervised Clustering Benchmark ($80\%$ Train / $20\%$ Test)}
+\label{tab:clu_results}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Algorithm} & $K$ & \textbf{Tr. Sil.} & \textbf{Te. Sil.} & \textbf{DB $\downarrow$} & \textbf{CH $\uparrow$} & \textbf{New?} & \textbf{Time} \\
+\midrule
+\textbf{K-Means (K-Means++)} & \textbf{4} & \textbf{0.4744} & \textbf{0.4606} & \textbf{0.7040} & \textbf{7748.3} & \textbf{Yes} & 0.067s \\
+Cluster-Seeking ($T{=}2.15$) & 3 & 0.4359 & 0.4443 & 0.8109 & 5816.2 & Yes & 0.039s \\
+Hierarchical Ward & 4 & 0.3938 & 0.3973 & 0.9362 & 5875.1 & Yes & 0.168s \\
+DBSCAN ($\varepsilon{=}0.16$) & 8 & 0.3413 & N/A$^*$ & 0.7235 & 2629.6 & No & 0.627s \\
+Maximin ($\theta{=}0.55$) & 6 & 0.3013 & 0.2872 & 0.9759 & 4947.1 & Yes & \textbf{0.001s} \\
+\bottomrule
+\multicolumn{8}{@{}l}{\footnotesize $^*$Transductive scan ($1{,}194$ train noise points; no native unseen assignment).}
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[!tb]
+\centering
+\caption{K-Means ($K=4$) Personas \& Post-Hoc Churn Validation}
+\label{tab:personas}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}clcccc@{}}
+\toprule
+\textbf{ID} & \textbf{Discovered Persona} & \textbf{Share} & \textbf{Tenure} & \textbf{Bill (\$)} & \textbf{Churn$^\dagger$} \\
+\midrule
+0 & New Budget / Entry Users & $24.4\%$ & $10.3\text{m}$ & $\$31.51$ & $24.34\%$ \\
+1 & Loyal Low-Spend Basic & $16.4\%$ & $53.7\text{m}$ & $\$34.90$ & $5.42\%$ \\
+\textbf{2} & \textbf{New High-Spend Fiber} & $\mathbf{32.1\%}$ & $\mathbf{15.8\text{m}}$ & $\mathbf{\$80.96}$ & $\mathbf{48.40\%}$ \\
+3 & Loyal High-Value VIPs & $27.1\%$ & $59.8\text{m}$ & $\$93.39$ & $15.37\%$ \\
+\bottomrule
+\multicolumn{6}{@{}l}{\footnotesize $^\dagger$\texttt{Churn} was strictly withheld during clustering and checked only post-hoc.}
+\end{tabular}%
+}
+\end{table}
+
+Post-hoc evaluation (Fig.~\ref{fig:clu}, Table~\ref{tab:personas}) proves that unsupervised geometry naturally isolates attrition risk: \textbf{Cluster~2 (New High-Spend Fiber, $\$80.96/\text{mo}$)} exhibits \textbf{$48.40\%$ churn}---nearly $9\times$ higher than \textbf{Cluster~1 (Loyal Basic, $5.42\%$)}---guiding targeted contract-upgrade and security-bundle offers.
+
+\subsection{Operational SaaS Web Application Verification}
+All three winning models were integrated into a jargon-free SaaS web application (Fig.~\ref{fig:webapp}) running via FastAPI ($\sim 37\,\text{ms}$ REST dual-SHAP latency) and a zero-cost serverless cloud static bundle ($\sim 1\,\text{ms}$ client-side browser inference, plus a $414\,\text{KB}$ offline JSON bundle for mobile parity). Business owners can: (1) inspect any subscriber's cancellation risk gauge, plain-English SHAP drivers, fair-bill gap $\Delta_{\text{bill}}$ (with one-click fair-price alignment), and 2D K-Means centroid map; (2) simulate counterfactual contract upgrades, automatic payment switches, security/support add-on bundles, and price matches ranked by net annual revenue saved ($\Delta p_{\text{churn}} \times 12 \times \text{Bill} - \text{OfferCost}$), moving a $72.5\%$-risk overbilled Fiber subscriber cleanly below the $38\%$ alert threshold into the Safe Zone; (3) batch-score unlabelled CRM CSV cohorts (verified on a $50$-subscriber active CRM test sheet, flagging $15$ priority outreach calls, $5$ overpaying accounts, and $\$1{,}130.45/\text{mo}$ or $\$13{,}565/\text{yr}$ revenue at risk); and (4) inspect all $15$ from-scratch benchmark tables and $300$-DPI diagnostic plots.
+
+\begin{figure}[!tb]
+\centering
+\includegraphics[width=0.92\columnwidth]{figures/fig08_webapp_dashboard.jpg}
+\caption{Deployed \textbf{CustomerLens} SaaS Web App combining real-time churn risk triage, plain-English SHAP reasons, and fair-bill regression audit.}
+\label{fig:webapp}
+\end{figure}
+
+\FloatBarrier
+\section{Conclusion}
+\textbf{CustomerLens} demonstrates that unifying diagnostic dataset auditing, strictly leak-free collinearity-pruned preprocessing, first-principles multi-paradigm benchmarking ($15$ pure-NumPy algorithms across Classification, Regression, and Clustering), ROC-AUC and dual SHAP explainability, and business-friendly SaaS deployment transforms isolated churn prediction into an operational retention and pricing decision-support system. Eliminating pre-split synthetic oversampling leakage and pruning seven algebraically duplicate conditional service indicators yielded full-rank design conditioning ($22/22$) and faithful, uncorrupted Shapley attributions across both nonlinear tree ensembles and regularized linear models.
+
+On the stratified $20\%$ holdout benchmark ($n=1{,}409$), our validation-tuned \textbf{Random Forest} ($60$ CART trees, $t^*=0.38$) achieved top classification performance ($79.06\%$ Accuracy, $F_1=0.6299$, $\text{ROC-AUC}=0.8455$) while reducing false-positive retention spend by $43.2\%$ relative to Logistic Regression; \textbf{Ridge Regression} ($\alpha=0.5$) reconstructed the underlying service tariff schedule within $\text{MAE}=\$0.81$ and $\text{RMSE}=\$1.06$ ($R^2=0.9987$) to expose overbilled subscribers; and \textbf{K-Means} ($K=4$, K-Means++) achieved $0.4744$ train and $0.4606$ holdout Silhouette separation, autonomously isolating a high-spend short-tenure Fiber cohort suffering $48.40\%$ attrition. Together, these three models enable non-technical managers to move directly from risk detection to verified, positive-ROI retention interventions.
+
+\balance
+\section{Future Work}
+Future work will extend CustomerLens along four technical and operational directions:
+\begin{enumerate}
+    \item \textbf{Longitudinal Survival \& Telemetry Modeling:} Incorporating time-varying call-detail records, packet-loss/latency QoS telemetry, and billing-ticket sequences with Cox proportional-hazards and deep survival models to forecast dynamic \emph{time-to-churn} horizons rather than static snapshot risk.
+    \item \textbf{Profit-Calibrated \& Causal Uplift Targeting:} Coupling Platt/isotonic probability calibration with customer-specific Expected Maximum Profit (EMP) decision thresholds~\cite{roy2026audit} and double-machine-learning causal uplift estimators trained on randomized A/B retention trials so incentives target \emph{persuadable} subscribers rather than sure-things or lost causes.
+    \item \textbf{Offline-Capable Companion Android Application:} Packaging our $414\,\text{KB}$ pure-JSON tree-array, Ridge-weight, and K-Means-centroid artifact bundle into a native Kotlin/Jetpack Compose mobile app enabling retail store and field agents to run sub-$5\,\text{ms}$ on-device triage and fair-bill checks without network connectivity.
+    \item \textbf{Automated MLOps Drift \& Closed-Loop Retraining:} Deploying Population Stability Index (PSI) covariate-shift monitors and tariff-residual alerts that trigger scheduled leak-free pipeline retraining whenever telecom promotional plans or subscriber demographics shift.
+\end{enumerate}
+
+% Ordered strictly [1]--[13] in order of first appearance in the paper (standard IEEE citation convention)
+\begin{thebibliography}{13}
+
+\bibitem{ahmad2019bigdata}
+A.~K. Ahmad, A.~Jafar, and K.~Aljoumaa, ``Customer churn prediction in telecom using machine learning in big data platform,'' \emph{J. Big Data}, vol.~6, no.~28, pp. 1--24, 2019, doi: 10.1186/s40537-019-0191-6.
+
+\bibitem{ali2026marketing}
+N.~Ali, L.~Ahmed, and T.~A.~A. Gasmalla, ``Data-driven telecom marketing optimization: A machine learning-based churn prediction and customer segmentation framework,'' \emph{arXiv:2607.10260}, 2026.
+
+\bibitem{ullah2019rf}
+I.~Ullah \emph{et al.}, ``A churn prediction model using random forest: Analysis of machine learning techniques for churn prediction and factor identification in telecom sector,'' \emph{IEEE Access}, vol.~7, pp. 60134--60149, 2019, doi: 10.1109/ACCESS.2019.2914999.
+
+\bibitem{wu2021integrated}
+S.~Wu, W.-C. Yau, T.-S. Ong, and S.-C. Chong, ``Integrated churn prediction and customer segmentation framework for telco business,'' \emph{IEEE Access}, vol.~9, pp. 62118--62136, 2021, doi: 10.1109/ACCESS.2021.3074328.
+
+\bibitem{lundberg2017shap}
+S.~M. Lundberg and S.-I. Lee, ``A unified approach to interpreting model predictions,'' in \emph{Adv. Neural Inf. Process. Syst. (NeurIPS)}, vol.~30, 2017, pp. 4765--4774.
+
+\bibitem{gaddamwar2026xai}
+S.~Gaddamwar, ``Explainable artificial intelligence for customer churn prediction in telecommunications: A framework for CRM integration,'' \emph{arXiv:2608.26151}, 2026.
+
+\bibitem{roy2026audit}
+S.~Roy, ``The hidden costs of 99\% accuracy: A trustworthiness audit of the Telco customer churn benchmark,'' \emph{arXiv:2610.00118}, 2026.
+
+\bibitem{lalwani2022computing}
+P.~Lalwani, M.~K. Mishra, J.~S. Chadha, and P.~Sethi, ``Customer churn prediction system: A machine learning approach,'' \emph{Computing}, vol.~104, no.~2, pp. 271--294, 2022, doi: 10.1007/s00607-021-00908-y.
+
+\bibitem{asif2025xai}
+D.~Asif, M.~S. Arif, and A.~A. Mukheimer, ``A data-driven approach with explainable artificial intelligence for customer churn prediction in the telecommunications industry,'' \emph{Results Eng.}, vol.~25, art. 104629, 2025, doi: 10.1016/j.rineng.2025.104629.
+
+\bibitem{ibm_telco}
+IBM Cognos Analytics, ``Telco customer churn dataset,'' Kaggle, 2018. [Online]. Available: \url{https://www.kaggle.com/datasets/blastchar/telco-customer-churn}
+
+\bibitem{breiman2001rf}
+L.~Breiman, ``Random forests,'' \emph{Mach. Learn.}, vol.~45, no.~1, pp. 5--32, 2001.
+
+\bibitem{hoerl1970ridge}
+A.~E. Hoerl and R.~W. Kennard, ``Ridge regression: Biased estimation for nonorthogonal problems,'' \emph{Technometrics}, vol.~12, no.~1, pp. 55--67, 1970.
+
+\bibitem{arthur2007kmeanspp}
+D.~Arthur and S.~Vassilvitskii, ``k-means++: The advantages of careful seeding,'' in \emph{Proc. ACM-SIAM SODA}, 2007, pp. 1027--1035.
+
+\end{thebibliography}
+
+\end{document}

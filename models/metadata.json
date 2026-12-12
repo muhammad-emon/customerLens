@@ -1,0 +1,452 @@
+{
+  "project": "CustomerLens v2",
+  "random_state": 42,
+  "dataset": {
+    "total_rows": 7043,
+    "raw_columns": 21,
+    "preprocessed_columns": 23,
+    "train_rows": 5634,
+    "test_rows": 1409,
+    "churn_no_count": 5174,
+    "churn_yes_count": 1869,
+    "churn_yes_pct": 26.54
+  },
+  "winners": {
+    "classification": {
+      "Algorithm": "Random Forest",
+      "Threshold": 0.38,
+      "Accuracy": 0.7906,
+      "Precision": 0.5934,
+      "Recall": 0.6711,
+      "F1_Score": 0.6299,
+      "ROC_AUC": 0.8455,
+      "Train_Time_s": 1.2699,
+      "TN": 863,
+      "FP": 172,
+      "FN": 123,
+      "TP": 251,
+      "Rank": 1
+    },
+    "regression": {
+      "Algorithm": "Ridge Regression (\u03b1=0.5)",
+      "MAE": 0.8087,
+      "MSE": 1.1191,
+      "RMSE": 1.0579,
+      "R2": 0.998718,
+      "Train_Time_s": 0.0006,
+      "Rank": 1
+    },
+    "clustering": {
+      "Algorithm": "K-Means (K=4, K-Means++)",
+      "Clusters": 4,
+      "Train_Silhouette": 0.4744,
+      "Test_Silhouette": 0.4606,
+      "Davies_Bouldin": 0.704,
+      "Calinski_Harabasz": 7748.3,
+      "Noise_Points": 0,
+      "Size_Range": "923 \u2013 1,810",
+      "Assigns_Unseen": "Yes (Centroid)",
+      "Train_Time_s": 0.0673,
+      "Rank": 1
+    }
+  },
+  "benchmarks": {
+    "classification": [
+      {
+        "Algorithm": "Random Forest",
+        "Threshold": 0.38,
+        "Accuracy": 0.7906,
+        "Precision": 0.5934,
+        "Recall": 0.6711,
+        "F1_Score": 0.6299,
+        "ROC_AUC": 0.8455,
+        "Train_Time_s": 1.2699,
+        "TN": 863,
+        "FP": 172,
+        "FN": 123,
+        "TP": 251,
+        "Rank": 1
+      },
+      {
+        "Algorithm": "Logistic Regression",
+        "Threshold": 0.26,
+        "Accuracy": 0.7381,
+        "Precision": 0.5041,
+        "Recall": 0.8235,
+        "F1_Score": 0.6254,
+        "ROC_AUC": 0.842,
+        "Train_Time_s": 0.2643,
+        "TN": 732,
+        "FP": 303,
+        "FN": 66,
+        "TP": 308,
+        "Rank": 2
+      },
+      {
+        "Algorithm": "Gaussian Naive Bayes",
+        "Threshold": 0.7,
+        "Accuracy": 0.7559,
+        "Precision": 0.5292,
+        "Recall": 0.7273,
+        "F1_Score": 0.6126,
+        "ROC_AUC": 0.8272,
+        "Train_Time_s": 0.0012,
+        "TN": 793,
+        "FP": 242,
+        "FN": 102,
+        "TP": 272,
+        "Rank": 3
+      },
+      {
+        "Algorithm": "Decision Tree (CART)",
+        "Threshold": 0.28,
+        "Accuracy": 0.7353,
+        "Precision": 0.5009,
+        "Recall": 0.7861,
+        "F1_Score": 0.6119,
+        "ROC_AUC": 0.8263,
+        "Train_Time_s": 0.0435,
+        "TN": 742,
+        "FP": 293,
+        "FN": 80,
+        "TP": 294,
+        "Rank": 4
+      },
+      {
+        "Algorithm": "KNN (K=25)",
+        "Threshold": 0.32,
+        "Accuracy": 0.7133,
+        "Precision": 0.4758,
+        "Recall": 0.7888,
+        "F1_Score": 0.5936,
+        "ROC_AUC": 0.822,
+        "Train_Time_s": 0.0003,
+        "TN": 710,
+        "FP": 325,
+        "FN": 79,
+        "TP": 295,
+        "Rank": 5
+      }
+    ],
+    "regression": [
+      {
+        "Algorithm": "Ridge Regression (\u03b1=0.5)",
+        "MAE": 0.8087,
+        "MSE": 1.1191,
+        "RMSE": 1.0579,
+        "R2": 0.998718,
+        "Train_Time_s": 0.0006,
+        "Rank": 1
+      },
+      {
+        "Algorithm": "Multiple Linear (OLS)",
+        "MAE": 0.8093,
+        "MSE": 1.1198,
+        "RMSE": 1.0582,
+        "R2": 0.998717,
+        "Train_Time_s": 0.0048,
+        "Rank": 2
+      },
+      {
+        "Algorithm": "Decision Tree Regressor (d=10)",
+        "MAE": 1.1402,
+        "MSE": 2.8003,
+        "RMSE": 1.6734,
+        "R2": 0.996791,
+        "Train_Time_s": 0.1238,
+        "Rank": 3
+      },
+      {
+        "Algorithm": "Polynomial (tenure, d=5)",
+        "MAE": 24.8622,
+        "MSE": 829.9561,
+        "RMSE": 28.809,
+        "R2": 0.049033,
+        "Train_Time_s": 0.0013,
+        "Rank": 4
+      },
+      {
+        "Algorithm": "Simple Linear (tenure)",
+        "MAE": 24.9071,
+        "MSE": 832.1806,
+        "RMSE": 28.8475,
+        "R2": 0.046484,
+        "Train_Time_s": 0.0001,
+        "Rank": 5
+      }
+    ],
+    "clustering": [
+      {
+        "Algorithm": "K-Means (K=4, K-Means++)",
+        "Clusters": 4,
+        "Train_Silhouette": 0.4744,
+        "Test_Silhouette": 0.4606,
+        "Davies_Bouldin": 0.704,
+        "Calinski_Harabasz": 7748.3,
+        "Noise_Points": 0,
+        "Size_Range": "923 \u2013 1,810",
+        "Assigns_Unseen": "Yes (Centroid)",
+        "Train_Time_s": 0.0673,
+        "Rank": 1
+      },
+      {
+        "Algorithm": "Simple Cluster-Seeking (T=2.15)",
+        "Clusters": 3,
+        "Train_Silhouette": 0.4359,
+        "Test_Silhouette": 0.4443,
+        "Davies_Bouldin": 0.8109,
+        "Calinski_Harabasz": 5816.2,
+        "Noise_Points": 0,
+        "Size_Range": "861 \u2013 3,043",
+        "Assigns_Unseen": "Yes (Centroid)",
+        "Train_Time_s": 0.0385,
+        "Rank": 2
+      },
+      {
+        "Algorithm": "Hierarchical Ward (K=4)",
+        "Clusters": 4,
+        "Train_Silhouette": 0.3938,
+        "Test_Silhouette": 0.3973,
+        "Davies_Bouldin": 0.9362,
+        "Calinski_Harabasz": 5875.1,
+        "Noise_Points": 0,
+        "Size_Range": "1,369 \u2013 1,510",
+        "Assigns_Unseen": "Yes (Centroid)",
+        "Train_Time_s": 0.1677,
+        "Rank": 3
+      },
+      {
+        "Algorithm": "DBSCAN (\u03b5=0.16, min=35)",
+        "Clusters": 8,
+        "Train_Silhouette": 0.3413,
+        "Test_Silhouette": null,
+        "Davies_Bouldin": 0.7235,
+        "Calinski_Harabasz": 2629.6,
+        "Noise_Points": 1194,
+        "Size_Range": "38 \u2013 1,971",
+        "Assigns_Unseen": "No (Transductive)",
+        "Train_Time_s": 0.6265,
+        "Rank": 4
+      },
+      {
+        "Algorithm": "Maximin Distance (\u03b8=0.55)",
+        "Clusters": 6,
+        "Train_Silhouette": 0.3013,
+        "Test_Silhouette": 0.2872,
+        "Davies_Bouldin": 0.9759,
+        "Calinski_Harabasz": 4947.1,
+        "Noise_Points": 0,
+        "Size_Range": "397 \u2013 1,505",
+        "Assigns_Unseen": "Yes (Centroid)",
+        "Train_Time_s": 0.0008,
+        "Rank": 5
+      }
+    ]
+  },
+  "personas": [
+    {
+      "cluster_id": 0,
+      "persona_name": "New Budget / Entry Users",
+      "train_customers": 1372,
+      "share_pct": 24.4,
+      "mean_tenure_months": 10.3,
+      "mean_monthly_charges_usd": 31.51,
+      "mean_total_charges_usd": 309.09,
+      "post_hoc_churn_pct": 24.34,
+      "recommended_action": "Smooth onboarding check-in & low-cost bundle trial"
+    },
+    {
+      "cluster_id": 1,
+      "persona_name": "Loyal Low-Spend Basic/Phone",
+      "train_customers": 923,
+      "share_pct": 16.4,
+      "mean_tenure_months": 53.7,
+      "mean_monthly_charges_usd": 34.9,
+      "mean_total_charges_usd": 1840.23,
+      "post_hoc_churn_pct": 5.42,
+      "recommended_action": "Maintain satisfaction; gentle streaming add-on promotion"
+    },
+    {
+      "cluster_id": 2,
+      "persona_name": "New High-Spend Fiber (High Risk)",
+      "train_customers": 1810,
+      "share_pct": 32.1,
+      "mean_tenure_months": 15.8,
+      "mean_monthly_charges_usd": 80.96,
+      "mean_total_charges_usd": 1284.48,
+      "post_hoc_churn_pct": 48.4,
+      "recommended_action": "Priority 1-year contract discount + complimentary TechSupport/OnlineSecurity"
+    },
+    {
+      "cluster_id": 3,
+      "persona_name": "Loyal High-Value VIP Subscribers",
+      "train_customers": 1529,
+      "share_pct": 27.1,
+      "mean_tenure_months": 59.8,
+      "mean_monthly_charges_usd": 93.39,
+      "mean_total_charges_usd": 5573.73,
+      "post_hoc_churn_pct": 15.37,
+      "recommended_action": "VIP appreciation perks & 2-year renewal loyalty reward"
+    }
+  ],
+  "global_shap": {
+    "classification_top_drivers": [
+      {
+        "feature": "InternetService_Fiber optic",
+        "mean_abs_shap": 0.07018
+      },
+      {
+        "feature": "tenure",
+        "mean_abs_shap": 0.06581
+      },
+      {
+        "feature": "TotalCharges",
+        "mean_abs_shap": 0.0475
+      },
+      {
+        "feature": "Contract_Two year",
+        "mean_abs_shap": 0.03686
+      },
+      {
+        "feature": "MonthlyCharges",
+        "mean_abs_shap": 0.02695
+      },
+      {
+        "feature": "PaymentMethod_Electronic check",
+        "mean_abs_shap": 0.02388
+      },
+      {
+        "feature": "InternetService_No",
+        "mean_abs_shap": 0.02312
+      },
+      {
+        "feature": "PaperlessBilling",
+        "mean_abs_shap": 0.01398
+      },
+      {
+        "feature": "Contract_One year",
+        "mean_abs_shap": 0.01371
+      },
+      {
+        "feature": "OnlineSecurity_Yes",
+        "mean_abs_shap": 0.01153
+      },
+      {
+        "feature": "TechSupport_Yes",
+        "mean_abs_shap": 0.01066
+      },
+      {
+        "feature": "MultipleLines_Yes",
+        "mean_abs_shap": 0.00663
+      }
+    ],
+    "regression_top_drivers": [
+      {
+        "feature": "InternetService_Fiber optic",
+        "mean_abs_shap_usd": 12.2793,
+        "ridge_weight_usd": 24.9204
+      },
+      {
+        "feature": "InternetService_No",
+        "mean_abs_shap_usd": 8.4812,
+        "ridge_weight_usd": -25.0805
+      },
+      {
+        "feature": "StreamingMovies_Yes",
+        "mean_abs_shap_usd": 4.72,
+        "ridge_weight_usd": 9.975
+      },
+      {
+        "feature": "StreamingTV_Yes",
+        "mean_abs_shap_usd": 4.6909,
+        "ridge_weight_usd": 9.9511
+      },
+      {
+        "feature": "PhoneService",
+        "mean_abs_shap_usd": 3.3431,
+        "ridge_weight_usd": 20.0583
+      },
+      {
+        "feature": "MultipleLines_Yes",
+        "mean_abs_shap_usd": 2.4476,
+        "ridge_weight_usd": 5.0039
+      },
+      {
+        "feature": "DeviceProtection_Yes",
+        "mean_abs_shap_usd": 2.2545,
+        "ridge_weight_usd": 5.0311
+      },
+      {
+        "feature": "OnlineBackup_Yes",
+        "mean_abs_shap_usd": 2.2449,
+        "ridge_weight_usd": 4.9805
+      },
+      {
+        "feature": "OnlineSecurity_Yes",
+        "mean_abs_shap_usd": 2.0539,
+        "ridge_weight_usd": 4.9993
+      },
+      {
+        "feature": "TechSupport_Yes",
+        "mean_abs_shap_usd": 2.0441,
+        "ridge_weight_usd": 5.0066
+      },
+      {
+        "feature": "tenure",
+        "mean_abs_shap_usd": 0.0192,
+        "ridge_weight_usd": 0.0216
+      },
+      {
+        "feature": "Contract_Two year",
+        "mean_abs_shap_usd": 0.017,
+        "ridge_weight_usd": -0.0471
+      }
+    ]
+  },
+  "figures": [
+    {
+      "file": "fig00_initial_churn_balance.png",
+      "title": "Step 0: Initial Churn Target Distribution"
+    },
+    {
+      "file": "fig01_preprocessing_iqr_boxplots.png",
+      "title": "Step 1: Continuous Feature Distributions & 1.5xIQR Boxplots"
+    },
+    {
+      "file": "fig01b_feature_correlation_heatmap.png",
+      "title": "Step 1: Preprocessed Feature Correlation Heatmap"
+    },
+    {
+      "file": "fig02_classification_confusion_matrices.png",
+      "title": "Step 3: Seaborn Confusion Matrices Across All 5 Classifiers"
+    },
+    {
+      "file": "fig03_classification_metrics_and_roc.png",
+      "title": "Step 3: Classification Metrics & Overlaid ROC Curves"
+    },
+    {
+      "file": "fig04_shap_churn_global_and_local.png",
+      "title": "Step 3: Churn SHAP Global Beeswarm & Local Waterfall"
+    },
+    {
+      "file": "fig05a_regression_curves_and_all5_fits.png",
+      "title": "Step 4A: Fitted Regression Curves, Bill Tracking & All 5 Fits"
+    },
+    {
+      "file": "fig05_regression_comparison_and_residuals.png",
+      "title": "Step 4A: Regression Error Comparison & Residual Diagnostics"
+    },
+    {
+      "file": "fig05b_shap_regression_global_and_local.png",
+      "title": "Step 4A: Billing SHAP Beeswarm & Single-Customer Waterfall"
+    },
+    {
+      "file": "fig06a_clustering_elbow_dendrogram_metrics.png",
+      "title": "Step 4B: K-Means Elbow, Ward Dendrogram & Clustering Metrics"
+    },
+    {
+      "file": "fig06_clustering_comparison_and_profiles.png",
+      "title": "Step 4B: All 5 Clustering Partitions & Persona Heatmap"
+    }
+  ]
+}

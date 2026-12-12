@@ -1,0 +1,1836 @@
+================================================================================
+ALL ML LAB CODES (EXTRACTED VERBATIM FROM NOTEBOOKS)
+Source Folder: c:\Users\Emon\Downloads\ML Slides\Codes
+================================================================================
+
+TABLE OF CONTENTS
+--------------------------------------------------------------------------------
+1. lab01-basicml-53-4.ipynb (10 code cells)
+2. lab02-data-preprocessing-53-4.ipynb (19 code cells)
+3. lab03-knn-classifier.ipynb (9 code cells)
+4. lab04-linear-polynomial-reg-53-4.ipynb (10 code cells)
+5. lab05-logistic-regression-53-4.ipynb (4 code cells)
+6. lab06-find-s-algorithm.ipynb (4 code cells)
+7. lab07-clusteralgo-53-4.ipynb (7 code cells)
+8. lab08-dbscan-53-4.ipynb (3 code cells)
+9. lab09-hierarchical-algorithm.ipynb (5 code cells)
+--------------------------------------------------------------------------------
+
+################################################################################
+# FILE 1/9: lab01-basicml-53-4.ipynb
+# Total Cells: 10
+################################################################################
+
+# --- Cell 1/10 (code | In [1]) ---
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+
+# --- Cell 2/10 (code | In [2]) ---
+import numpy as np
+
+x = np.array([10, 20, 30, 40, 50])
+
+print(x)
+print(x.shape)
+print(x.mean())
+print(x.max())
+print(x.min())
+
+
+# --- Cell 3/10 (code | In [3]) ---
+X = np.array([
+    [2, 3],
+    [4, 5],
+    [6, 7]
+])
+
+print(X)
+print(X.shape)
+
+
+# --- Cell 4/10 (code | In [4]) ---
+import pandas as pd
+
+data = {
+    "Age": [18, 19, 20, 18, 21],
+    "Study_Hours": [2, 5, 6, 1, 7],
+    "Attendance": [70, 85, 90, 60, 95],
+    "Result": ["Fail", "Pass", "Pass", "Fail", "Pass"]
+}
+
+df = pd.DataFrame(data)
+
+print(df)
+
+
+# --- Cell 5/10 (code | In [5]) ---
+df.head(2)
+df.tail(2)
+df.shape
+df.info()
+df.describe()
+
+
+# --- Cell 6/10 (code | In [6]) ---
+plt.scatter(df["Study_Hours"], df["Attendance"])
+plt.xlabel("Study Hours")
+plt.ylabel("Attendance")
+plt.title("Study Hours vs Attendance")
+plt.show()
+
+
+# --- Cell 7/10 (code | In [8]) ---
+df=pd.read_csv('/kaggle/input/datasets/mdashiqurrahman6756/carprice-assignment/CarPrice_Assignment.csv')
+
+
+# --- Cell 8/10 (code | In [9]) ---
+df.head(10)
+
+
+# --- Cell 9/10 (code | In [10]) ---
+df.shape
+
+
+# --- Cell 10/10 (code | In [11]) ---
+df.info()
+
+
+
+################################################################################
+# FILE 2/9: lab02-data-preprocessing-53-4.ipynb
+# Total Cells: 19
+################################################################################
+
+# --- Cell 1/19 (code | In [7]) ---
+import pandas as pd
+import numpy as np
+
+
+# --- Cell 2/19 (code | In [8]) ---
+df = pd.read_csv("/kaggle/input/datasets/mdashiqurrahman6756/student-messy/students_messy.csv")
+raw = df.copy()          # keep an untouched copy so we can compare at the end
+print("Shape (rows, columns):", df.shape)
+df.head(8)
+
+
+# --- Cell 3/19 (code | In [9]) ---
+df.isna().sum()
+
+
+# --- Cell 4/19 (code | In [10]) ---
+print("Before:", list(df.columns))
+
+df.columns = (
+    df.columns
+      .str.strip()                 # remove spaces at the edges
+      .str.lower()                 # lowercase everything
+      .str.replace("%", "pct")     # replace the symbol with a word
+      .str.replace(" ", "_")       # spaces -> underscores
+)
+
+print("After: ", list(df.columns))
+
+
+# --- Cell 5/19 (code | In [11]) ---
+print("Number of fully duplicated rows:", df.duplicated().sum())
+df[df.duplicated(keep=False)]     # keep=False shows ALL copies, not just the extras
+
+
+# --- Cell 6/19 (code | In [15]) ---
+df = df.drop_duplicates().reset_index(drop=True)
+print("Rows after removing duplicates:", len(df))
+
+# Also check: is student_id now unique? (IDs should never repeat)
+print("Any repeated student_id left?", df["student_id"].duplicated().any())
+
+
+# --- Cell 7/19 (code | In [16]) ---
+text_cols = ["student_id", "student_name", "gender", "class", "email", "city"]
+
+for col in text_cols:
+    df[col] = df[col].str.strip()
+
+df["student_name"] = df["student_name"].str.title()
+df["city"]         = df["city"].str.title()
+df["class"]        = df["class"].str.title()
+df["email"]        = df["email"].str.lower()
+
+df[["student_name", "class", "city"]].head(10)
+
+
+# --- Cell 8/19 (code | In [17]) ---
+print(df["gender"].value_counts(), "\n")
+print(df["city"].value_counts())
+
+
+# --- Cell 9/19 (code | In [18]) ---
+gender_map = {"male": "Male", "m": "Male", "female": "Female", "f": "Female"}
+df["gender"] = df["gender"].str.lower().map(gender_map)
+
+city_map = {"Chittagong": "Chattogram", "Barisal": "Barishal"}
+df["city"] = df["city"].replace(city_map)
+
+print(df["gender"].value_counts(), "\n")
+print(df["city"].value_counts())
+
+
+# --- Cell 10/19 (code | In [19]) ---
+print("Unmapped genders:", df["gender"].isna().sum())
+
+
+# --- Cell 11/19 (code | In [20]) ---
+for col in ["age", "math_marks", "english_marks", "science_marks"]:
+    converted = pd.to_numeric(df[col], errors="coerce")
+    bad = df.loc[converted.isna() & df[col].notna(), col]
+    print(f"{col:15s} -> non-numeric values: {list(bad)}")
+
+
+# --- Cell 12/19 (code | In [21]) ---
+df["age"] = df["age"].replace({"fifteen": "15"})
+
+for col in ["age", "math_marks", "english_marks", "science_marks"]:
+    df[col] = pd.to_numeric(df[col], errors="coerce")
+
+# Attendance: remove the % sign first, then convert
+df["attendance_pct"] = pd.to_numeric(df["attendance_pct"].str.replace("%", ""), errors="coerce")
+
+df[["age", "math_marks", "english_marks", "science_marks", "attendance_pct"]].dtypes
+
+
+# --- Cell 13/19 (code | In [22]) ---
+print("Before:", df["admission_date"].unique()[:8])
+
+formats = ["%Y-%m-%d", "%Y/%m/%d", "%d/%m/%Y", "%d-%m-%Y"]
+
+parsed = pd.Series(pd.NaT, index=df.index)
+for fmt in formats:
+    attempt = pd.to_datetime(df["admission_date"], format=fmt, errors="coerce")
+    parsed = parsed.fillna(attempt)       # only fill rows not already parsed
+
+df["admission_date"] = parsed
+print("Unparsed dates:", df["admission_date"].isna().sum())
+df[["student_id", "admission_date"]].head(12)
+
+
+# --- Cell 14/19 (code | In [23]) ---
+rules = {
+    "age": (10, 20),
+    "math_marks": (0, 100),
+    "english_marks": (0, 100),
+    "science_marks": (0, 100),
+    "attendance_pct": (0, 100),
+}
+
+for col, (low, high) in rules.items():
+    bad = df[(df[col] < low) | (df[col] > high)]
+    if len(bad):
+        print(f"{col}: invalid ->", dict(zip(bad["student_id"], bad[col])))
+
+
+# --- Cell 15/19 (code | In [24]) ---
+for col, (low, high) in rules.items():
+    df.loc[(df[col] < low) | (df[col] > high), col] = np.nan
+
+df[list(rules)].describe().loc[["min", "max"]]
+
+
+# --- Cell 16/19 (code | In [25]) ---
+pattern = r"^[\w.+-]+@[\w-]+\.[\w.]+$"
+valid = df["email"].str.match(pattern, na=False)
+
+print("Invalid emails:")
+print(df.loc[~valid & df["email"].notna(), ["student_id", "email"]])
+
+df.loc[~valid, "email"] = np.nan
+
+
+# --- Cell 17/19 (code | In [26]) ---
+# 1. Drop rows with no name
+df = df.dropna(subset=["student_name"]).reset_index(drop=True)
+
+# 2. Age -> median age of the same class
+df["age"] = df["age"].fillna(df.groupby("class")["age"].transform("median"))
+
+# 3. Marks -> flag first, THEN fill (order matters!)
+mark_cols = ["math_marks", "english_marks", "science_marks"]
+df["marks_estimated"] = df[mark_cols].isna().any(axis=1)
+for col in mark_cols:
+    df[col] = df[col].fillna(df[col].median())
+
+# 4. Attendance -> median
+df["attendance_pct"] = df["attendance_pct"].fillna(df["attendance_pct"].median())
+
+df.isna().sum()
+
+
+# --- Cell 18/19 (code | In [27]) ---
+df["age"] = df["age"].astype(int)
+df["gender"] = df["gender"].astype("category")
+df["class"] = df["class"].astype("category")
+
+# Automatic quality checklist
+assert df["student_id"].is_unique,                     "Duplicate IDs!"
+assert df["age"].between(10, 20).all(),                "Bad ages!"
+assert df[mark_cols].apply(lambda s: s.between(0, 100)).all().all(), "Bad marks!"
+assert df["attendance_pct"].between(0, 100).all(),     "Bad attendance!"
+assert set(df["gender"].unique()) <= {"Male", "Female"}, "Bad gender values!"
+assert df["admission_date"].notna().all(),             "Bad dates!"
+print("✅ All checks passed")
+
+df.to_csv("students_clean.csv", index=False)
+df.info()
+
+
+# --- Cell 19/19 (code | In [28]) ---
+df
+
+
+
+################################################################################
+# FILE 3/9: lab03-knn-classifier.ipynb
+# Total Cells: 9
+################################################################################
+
+# --- Cell 1/9 (code | In [2]) ---
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from collections import Counter
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+
+
+# --- Cell 2/9 (code | In [3]) ---
+# ## 2. Load and explore the dataset
+# Each flower has 4 **features** (measured in cm) and 1 **label** (the species).
+
+iris = load_iris()
+X = iris.data            # features, shape (150, 4)
+y = iris.target          # labels 0, 1, 2
+feature_names = iris.feature_names
+class_names = iris.target_names.tolist()
+
+df = pd.DataFrame(X, columns=feature_names)
+df["species"] = [class_names[i] for i in y]
+print(df.head())
+
+print("Shape of X:", X.shape)
+print("Classes   :", list(class_names))
+print()
+print(df["species"].value_counts())
+
+
+# --- Cell 3/9 (code | In [4]) ---
+# The classes are perfectly balanced: 50 flowers of each species.
+
+# ### Look at the data
+# Plot two features, petal length and petal width. Can you already see the groups?
+
+colors = ["tab:red", "tab:green", "tab:blue"]
+
+plt.figure(figsize=(7, 5))
+for label, color in zip(range(3), colors):
+    mask = y == label
+    plt.scatter(X[mask, 2], X[mask, 3], c=color, label=class_names[label],
+                edgecolor="k", s=50)
+plt.xlabel("Petal length (cm)")
+plt.ylabel("Petal width (cm)")
+plt.title("Iris flowers: similar flowers sit close together")
+plt.legend()
+plt.show()
+
+
+# --- Cell 4/9 (code | In [5]) ---
+# **Key observation:** flowers of the same species sit **close to each other**.
+# KNN relies on exactly this: *points that are near each other probably share the same label.*
+
+# ## 3. Split into training and test sets
+# - **Training set (80%)**: the "known" flowers KNN will remember.
+# - **Test set (20%)**: flowers we hide, then ask KNN to predict, to check whether it really works.
+#
+# `stratify=y` keeps the same proportion of each species in both sets.
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+print("Training samples:", len(X_train))
+print("Test samples    :", len(X_test))
+
+
+# --- Cell 5/9 (code | In [6]) ---
+# ---
+# # Part A: KNN from scratch
+#
+# We build KNN in three small steps:
+#
+# | Step | Question | Function |
+# |---|---|---|
+# | 1 | How far apart are two flowers? | `euclidean_distance` |
+# | 2 | Which K flowers are closest? | `get_neighbors` |
+# | 3 | What label do most of them have? | `majority_vote` |
+
+# ## Step 1: Distance between two points
+#
+# We use **Euclidean distance**, the ordinary straight-line distance:
+#
+# $$ d(\mathbf{a}, \mathbf{b}) = \sqrt{(a_1-b_1)^2 + (a_2-b_2)^2 + \dots + (a_n-b_n)^2} $$
+#
+# It is the Pythagoras theorem extended to more dimensions.
+
+def euclidean_distance(a, b):
+    # Straight-line distance between two points a and b.
+    return np.sqrt(np.sum((a - b) ** 2))
+
+# Small check with numbers you can verify by hand: the 3-4-5 triangle
+p = np.array([0, 0])
+q = np.array([3, 4])
+print("Distance between (0,0) and (3,4) =", euclidean_distance(p, q))
+
+# Distance between two real flowers
+print("Flower 0 :", X_train[0], "->", class_names[y_train[0]])
+print("Flower 1 :", X_train[1], "->", class_names[y_train[1]])
+print("Distance :", round(euclidean_distance(X_train[0], X_train[1]), 3))
+
+
+# --- Cell 6/9 (code | In [7]) ---
+# ## Step 2: Find the K nearest neighbours
+# For one new flower:
+# 1. compute its distance to **every** training flower,
+# 2. sort by distance,
+# 3. keep the first K.
+
+def get_neighbors(X_train, y_train, new_point, k):
+    # Return the indices, distances and labels of the k closest training points.
+    distances = [euclidean_distance(new_point, x) for x in X_train]
+    distances = np.array(distances)
+
+    nearest_idx = np.argsort(distances)[:k]   # indices of the k smallest distances
+    return nearest_idx, distances[nearest_idx], y_train[nearest_idx]
+
+# Try it on the first test flower
+new_flower = X_test[0]
+k = 50
+idx, dists, labels = get_neighbors(X_train, y_train, new_flower, k)
+
+print("New flower:", new_flower, " (true species:", class_names[y_test[0]] + ")\n")
+print(pd.DataFrame({
+    "training index": idx,
+    "distance": dists.round(3),
+    "species": [class_names[l] for l in labels],
+}))
+
+# ### See the neighbours on the plot
+
+plt.figure(figsize=(7, 5))
+for label, color in zip(range(3), colors):
+    mask = y_train == label
+    plt.scatter(X_train[mask, 2], X_train[mask, 3], c=color, alpha=0.35,
+                label=class_names[label])
+
+# circle the K neighbours
+plt.scatter(X_train[idx, 2], X_train[idx, 3], s=250, facecolors="none",
+            edgecolors="black", linewidths=2, label=f"{k} nearest neighbours")
+# the new flower
+plt.scatter(new_flower[2], new_flower[3], marker="*", s=400, c="gold",
+            edgecolor="k", label="new flower", zorder=5)
+
+plt.xlabel("Petal length (cm)")
+plt.ylabel("Petal width (cm)")
+plt.title(f"The {k} nearest neighbours of a new flower")
+plt.legend()
+plt.show()
+
+
+# --- Cell 7/9 (code | In [8]) ---
+# *Note: distances were computed with all 4 features, but we can only draw 2, so a neighbour
+# may occasionally look farther away on this plot than it really is.*
+
+# ## Step 3: Majority vote
+# Count the labels of the K neighbours. The most common label wins.
+
+def majority_vote(labels):
+    # Return the most common label.
+    # If two labels tie, Counter keeps the one it saw first, which is the CLOSEST neighbour
+    # (labels arrive sorted by distance). That is a sensible tie-breaker.
+    return Counter(labels).most_common(1)[0][0]
+
+votes = Counter(labels)
+print("Votes     :", {class_names[k_]: v for k_, v in votes.items()})
+print("Prediction:", class_names[majority_vote(labels)])
+print("Actual    :", class_names[y_test[0]])
+
+# ## Put it all together: a `KNNClassifier` class
+# Same three steps, wrapped in a class with `fit` and `predict`, the same interface scikit-learn uses.
+
+class KNNClassifier:
+    def __init__(self, k=3):
+        self.k = k
+
+    def fit(self, X, y):
+        # "Training" = just remember the data
+        self.X_train = X
+        self.y_train = y
+        return self
+
+    def predict_one(self, x):
+        _, _, labels = get_neighbors(self.X_train, self.y_train, x, self.k)
+        return majority_vote(labels)
+
+    def predict(self, X):
+        return np.array([self.predict_one(x) for x in X])
+
+# ## 4. Evaluate: how accurate is our KNN?
+
+def accuracy(y_true, y_pred):
+    return np.mean(y_true == y_pred)
+
+my_knn = KNNClassifier(k=5)
+my_knn.fit(X_train, y_train)
+y_pred = my_knn.predict(X_test)
+
+print("Predictions:", y_pred)
+print("Actual     :", y_test)
+print(f"\nAccuracy (from scratch, k=5): {accuracy(y_test, y_pred):.2%}")
+
+# ---
+
+
+# --- Cell 8/9 (code | In [9]) ---
+# ---
+# # Part B: Choosing K
+#
+# - **Small K (e.g. 1):** very sensitive to noise, since one odd neighbour decides everything → **overfitting**.
+# - **Large K (e.g. 100):** the vote is swamped by far-away points from other classes → **underfitting**.
+# - **Tip:** for 2 classes use an **odd** K to avoid ties.
+#
+# We try K = 1 … 60 and watch the accuracy.
+#
+# To make this fair we use **5-fold cross-validation**: the training set is split into 5 parts, each part
+# takes a turn as a mini test set, and the scores are averaged. That way K is chosen without ever
+# looking at the real test set.
+
+from sklearn.model_selection import StratifiedKFold
+
+def cv_accuracy(k, X, y, folds=5):
+    skf = StratifiedKFold(n_splits=folds, shuffle=True, random_state=42)
+    scores = []
+    for tr, va in skf.split(X, y):
+        model = KNNClassifier(k=k).fit(X[tr], y[tr])
+        scores.append(accuracy(y[va], model.predict(X[va])))
+    return np.mean(scores)
+
+k_values = range(1, 61)
+train_scores, cv_scores = [], []
+for k in k_values:
+    model = KNNClassifier(k=k).fit(X_train, y_train)
+    train_scores.append(accuracy(y_train, model.predict(X_train)))
+    cv_scores.append(cv_accuracy(k, X_train, y_train))
+
+plt.figure(figsize=(8, 4.5))
+plt.plot(k_values, train_scores, "o-", label="Training accuracy")
+plt.plot(k_values, cv_scores, "s-", label="Cross-validation accuracy")
+plt.xlabel("K (number of neighbours)")
+plt.ylabel("Accuracy")
+plt.title("Effect of K on accuracy")
+plt.xticks(range(1, 61, 4))
+plt.grid(alpha=0.3)
+plt.legend()
+plt.show()
+
+best_k = list(k_values)[int(np.argmax(cv_scores))]
+print(f"Best K by cross-validation: {best_k}  (CV accuracy {max(cv_scores):.2%})")
+
+
+# --- Cell 9/9 (code | In [10]) ---
+# **What to notice**
+# - At **K = 1** training accuracy is 100%: every flower's nearest neighbour is itself. That is memorising, not learning.
+# - The cross-validation curve is the honest one. Pick K where it is high and stable.
+
+# ## Seeing K visually: decision boundaries
+# We train on only **2 features** (petal length and width) so the result can be drawn.
+# Each background colour shows what KNN would predict for a flower at that spot.
+
+def plot_decision_boundary(ax, k, X2, y2):
+    model = KNNClassifier(k=k).fit(X2, y2)
+    x_min, x_max = X2[:, 0].min() - 0.5, X2[:, 0].max() + 0.5
+    y_min, y_max = X2[:, 1].min() - 0.5, X2[:, 1].max() + 0.5
+    xx, yy = np.meshgrid(np.linspace(x_min, x_max, 150),
+                         np.linspace(y_min, y_max, 150))
+    grid = np.c_[xx.ravel(), yy.ravel()]
+    Z = model.predict(grid).reshape(xx.shape)
+
+    from matplotlib.colors import ListedColormap
+    ax.contourf(xx, yy, Z, alpha=0.25, cmap=ListedColormap(colors))
+    for label, color in zip(range(3), colors):
+        m = y2 == label
+        ax.scatter(X2[m, 0], X2[m, 1], c=color, edgecolor="k", s=25)
+    ax.set_title(f"K = {k}")
+    ax.set_xlabel("Petal length")
+    ax.set_ylabel("Petal width")
+
+X2_train = X_train[:, 2:4]   # petal length and width only
+
+fig, axes = plt.subplots(1, 3, figsize=(15, 4.5))
+for ax, k in zip(axes, [1, 15, 79]):
+    plot_decision_boundary(ax, k, X2_train, y_train)
+plt.suptitle("Small K → jagged boundary (overfit)   |   Large K → overly smooth (underfit)")
+plt.tight_layout()
+plt.show()
+
+
+
+################################################################################
+# FILE 4/9: lab04-linear-polynomial-reg-53-4.ipynb
+# Total Cells: 10
+################################################################################
+
+# --- Cell 1/10 (code | In [2]) ---
+#!/usr/bin/env python
+# coding: utf-8
+
+# # Linear Regression & Polynomial Regression — Step by Step
+# 
+# **Real-life question:** *Can we predict a car's fuel efficiency (miles per gallon) from its engine horsepower?*
+# 
+# **Dataset:** Auto MPG — 398 real cars from the 1970s–80s (UCI Machine Learning Repository).
+# 
+# **What students will learn**
+# 1. Load and explore a real dataset
+# 2. Clean missing values
+# 3. Build a **Linear Regression** model (a straight line)
+# 4. Measure how good it is (MAE, RMSE, R²)
+# 5. Notice that a straight line is not enough (residual plot)
+# 6. Build a **Polynomial Regression** model (a curve)
+# 7. Pick the best degree and understand **overfitting**
+# 8. Use the model to make predictions
+# 
+# > Run each cell from top to bottom (Shift + Enter). Works in Google Colab or Jupyter.
+
+# ## Step 1: Import the libraries
+# - **pandas** → work with tables of data
+# - **numpy** → math with arrays
+# - **matplotlib / seaborn** → draw graphs
+# - **scikit-learn** → machine learning models
+
+# In[1]:
+
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+plt.rcParams["figure.figsize"] = (8, 5)
+
+
+
+# --- Cell 2/10 (code | In [3]) ---
+df = sns.load_dataset("mpg")
+df.head()
+
+
+# --- Cell 3/10 (code | In [4]) ---
+print("Rows, Columns:", df.shape)
+df.info()
+
+
+# In[4]:
+
+
+df[["mpg", "horsepower"]].describe()
+
+
+# ## Step 4: Clean the data
+# Models cannot handle empty values. Let's count them.
+
+# In[5]:
+
+
+df.isnull().sum()
+
+
+# --- Cell 4/10 (code | In [5]) ---
+# horsepower has 6 missing values -> drop those rows
+df = df.dropna(subset=["horsepower"])
+print("Rows after cleaning:", len(df))
+
+
+# ## Step 5: Visualize the relationship
+# Always **look** at the data before building a model.
+
+# In[7]:
+
+
+plt.scatter(df["horsepower"], df["mpg"], alpha=0.6)
+plt.xlabel("Horsepower")
+plt.ylabel("Miles per gallon (mpg)")
+plt.title("Horsepower vs Fuel Efficiency")
+plt.show()
+
+
+# **Ask the class:** What do you notice?
+# - More horsepower → fewer miles per gallon (negative relationship).
+# - The points form a **curve**, not a perfectly straight line. Remember this — it matters later!
+
+# ## Step 6: Choose X (input) and y (output)
+# - `X` must be **2-D** (a table), so we use double brackets `[["horsepower"]]`.
+# - `y` is **1-D** (a single column).
+
+
+# --- Cell 5/10 (code | In [6]) ---
+# In[8]:
+
+
+X = df[["horsepower"]]   # feature
+y = df["mpg"]            # target
+print(X.shape, y.shape)
+
+
+# ## Step 7: Split into training and testing sets
+# - **Training set (80%)** → the model learns from this.
+# - **Test set (20%)** → kept hidden, used to check the model on *new* data.
+# 
+# Like studying from practice questions, then sitting a real exam with new questions.
+
+# In[9]:
+
+
+
+# --- Cell 6/10 (code | In [7]) ---
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42   # random_state = same split every time
+)
+print("Training rows:", len(X_train))
+print("Testing rows :", len(X_test))
+
+
+# --- Cell 7/10 (code | In [8]) ---
+# ---
+# # Part A: Linear Regression
+# 
+# The model draws the best straight line:
+# 
+# $$\text{mpg} = b_0 + b_1 \times \text{horsepower}$$
+# 
+# - $b_0$ = **intercept** (where the line meets the y-axis)
+# - $b_1$ = **slope** (how much mpg changes when horsepower goes up by 1)
+# 
+# "Best" means the line with the smallest total squared error (**Least Squares**).
+# 
+# ## Step 8: Create and train the model
+
+# In[10]:
+
+
+lin_model = LinearRegression()
+lin_model.fit(X_train, y_train)   # the model learns b0 and b1 here
+
+
+# ## Step 9: Look at what the model learned
+
+# In[11]:
+
+
+b0 = lin_model.intercept_
+b1 = lin_model.coef_[0]
+print(f"Intercept (b0): {b0:.3f}")
+print(f"Slope     (b1): {b1:.4f}")
+print(f"\nEquation: mpg = {b0:.2f} + ({b1:.4f}) x horsepower")
+
+
+# **Interpretation:** the slope is about **−0.16** → every extra 10 horsepower costs about **1.6 mpg**.
+
+# ## Step 10: Make predictions on the test set
+
+# In[12]:
+
+
+y_pred_lin = lin_model.predict(X_test)
+
+# compare a few actual vs predicted values
+comparison = pd.DataFrame({
+    "Horsepower": X_test["horsepower"].values[:8],
+    "Actual mpg": y_test.values[:8],
+    "Predicted mpg": y_pred_lin[:8].round(1),
+})
+comparison
+
+
+# ## Step 11: Evaluate the model
+# 
+# | Metric | Meaning | Better when |
+# |---|---|---|
+# | **MAE** | Average size of the error (in mpg) | Lower |
+# | **RMSE** | Like MAE but punishes big errors more | Lower |
+# | **R²** | Share of the variation in mpg the model explains (0 to 1) | Higher |
+
+# In[13]:
+
+
+mae_lin  = mean_absolute_error(y_test, y_pred_lin)
+rmse_lin = np.sqrt(mean_squared_error(y_test, y_pred_lin))
+r2_lin   = r2_score(y_test, y_pred_lin)
+
+print(f"MAE : {mae_lin:.2f} mpg")
+print(f"RMSE: {rmse_lin:.2f} mpg")
+print(f"R²  : {r2_lin:.3f}")
+
+
+# ## Step 12: Draw the regression line
+
+# In[14]:
+
+
+x_line = pd.DataFrame({"horsepower": np.linspace(X["horsepower"].min(), X["horsepower"].max(), 200)})
+
+plt.scatter(X_train, y_train, alpha=0.5, label="Training data")
+plt.scatter(X_test, y_test, alpha=0.7, color="orange", label="Test data")
+plt.plot(x_line, lin_model.predict(x_line), color="red", linewidth=2.5, label="Linear model")
+plt.xlabel("Horsepower")
+plt.ylabel("mpg")
+plt.title("Linear Regression")
+plt.legend()
+plt.show()
+
+
+# ## Step 13: Check the residuals (errors)
+# **Residual = Actual − Predicted.**
+# For a good model, residuals look like random noise around 0. A **pattern** means the model is missing something.
+
+# In[15]:
+
+
+residuals = y_test - y_pred_lin
+
+plt.scatter(y_pred_lin, residuals, alpha=0.7)
+plt.axhline(0, color="red", linestyle="--")
+plt.xlabel("Predicted mpg")
+plt.ylabel("Residual (Actual − Predicted)")
+plt.title("Residual Plot — Linear Model")
+plt.show()
+
+
+
+# --- Cell 8/10 (code | In [9]) ---
+# **Notice the U-shape!** The line is too high in the middle and too low at both ends.
+# This tells us the true relationship is **curved** → let's try Polynomial Regression.
+
+# ---
+# # Part B: Polynomial Regression
+# 
+# Add powers of the input so the model can bend:
+# 
+# $$\text{mpg} = b_0 + b_1 x + b_2 x^2 \quad (\text{degree } 2)$$
+# 
+# **Key idea:** it is still *linear regression* — we just give the model extra columns ($x^2$, $x^3$, …).
+# 
+# ## Step 14: Create polynomial features
+
+# In[16]:
+
+
+poly = PolynomialFeatures(degree=2, include_bias=False)
+
+X_train_poly = poly.fit_transform(X_train)   # learn + transform training data
+X_test_poly  = poly.transform(X_test)        # only transform test data
+
+# see what happened to the first 3 rows
+pd.DataFrame(X_train_poly[:3], columns=poly.get_feature_names_out(["horsepower"]))
+
+
+# Each horsepower value now also has its **square** as a second column.
+
+# ## Step 15: Train the polynomial model
+
+# In[17]:
+
+
+poly_model = LinearRegression()
+poly_model.fit(X_train_poly, y_train)
+
+b0 = poly_model.intercept_
+b1, b2 = poly_model.coef_
+print(f"Equation: mpg = {b0:.2f} + ({b1:.4f})x + ({b2:.6f})x²")
+
+
+
+# --- Cell 9/10 (code | In [10]) ---
+# ## Step 16: Predict and evaluate
+
+# In[18]:
+
+
+y_pred_poly = poly_model.predict(X_test_poly)
+
+mae_poly  = mean_absolute_error(y_test, y_pred_poly)
+rmse_poly = np.sqrt(mean_squared_error(y_test, y_pred_poly))
+r2_poly   = r2_score(y_test, y_pred_poly)
+
+print(f"MAE : {mae_poly:.2f} mpg")
+print(f"RMSE: {rmse_poly:.2f} mpg")
+print(f"R²  : {r2_poly:.3f}")
+
+
+# ## Step 17: Compare both models visually
+
+# In[19]:
+
+
+plt.scatter(X, y, alpha=0.4, label="Data")
+plt.plot(x_line, lin_model.predict(x_line), color="red", linewidth=2.5, label="Linear (degree 1)")
+plt.plot(x_line, poly_model.predict(poly.transform(x_line)), color="green", linewidth=2.5, label="Polynomial (degree 2)")
+plt.xlabel("Horsepower")
+plt.ylabel("mpg")
+plt.title("Linear vs Polynomial Regression")
+plt.legend()
+plt.show()
+
+
+# In[20]:
+
+
+results = pd.DataFrame({
+    "Model": ["Linear", "Polynomial (deg 2)"],
+    "MAE":  [mae_lin, mae_poly],
+    "RMSE": [rmse_lin, rmse_poly],
+    "R²":   [r2_lin, r2_poly],
+}).round(3)
+results
+
+
+# The curve fits better: **lower errors** and **higher R²**.
+
+# ## Step 18: Residuals of the polynomial model
+
+# In[21]:
+
+
+plt.scatter(y_pred_poly, y_test - y_pred_poly, alpha=0.7, color="green")
+plt.axhline(0, color="red", linestyle="--")
+plt.xlabel("Predicted mpg")
+plt.ylabel("Residual")
+plt.title("Residual Plot — Polynomial Model")
+plt.show()
+
+
+# --- Cell 10/10 (code | In [11]) ---
+# The U-shape is gone — the errors now look much more random. 👍
+
+# ---
+# # Part C: How high should the degree go? (Overfitting)
+# 
+# If degree 2 is better, is degree 10 even better? Let's test degrees 1 to 12.
+# 
+# Two new tools here:
+# - **StandardScaler** — horsepower¹² is an enormous number, which confuses the computer. Scaling first keeps the numbers small.
+# - **Pipeline** — chains the steps (scale → polynomial → regression) into one model.
+# - **Cross-validation** — instead of judging on one split, split the training data into 10 parts, test on each part in turn, and average. Gives a much more reliable score.
+
+# In[22]:
+
+
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import cross_val_score, KFold
+
+degrees = range(1, 13)
+cv = KFold(n_splits=10, shuffle=True, random_state=42)
+train_rmse, cv_rmse = [], []
+
+for d in degrees:
+    model = make_pipeline(
+        StandardScaler(),
+        PolynomialFeatures(degree=d, include_bias=False),
+        LinearRegression()
+    )
+    # error on the data the model trained on
+    model.fit(X_train, y_train)
+    train_rmse.append(np.sqrt(mean_squared_error(y_train, model.predict(X_train))))
+
+    # average error on unseen folds (cross-validation)
+    scores = cross_val_score(model, X_train, y_train, cv=cv, scoring="neg_root_mean_squared_error")
+    cv_rmse.append(-scores.mean())
+
+pd.DataFrame({"Degree": degrees, "Train RMSE": train_rmse, "CV RMSE (unseen)": cv_rmse}).round(3)
+
+
+# In[23]:
+
+
+plt.plot(degrees, train_rmse, "o-", label="Training error")
+plt.plot(degrees, cv_rmse, "s-", label="Cross-validation error (unseen data)")
+plt.xlabel("Polynomial degree")
+plt.ylabel("RMSE (mpg)")
+plt.title("Choosing the Degree")
+plt.xticks(degrees)
+plt.legend()
+plt.show()
+
+
+# **What to teach here**
+# - Going from degree **1 → 2** gives a **big** drop in error.
+# - After degree 2 the improvement is **tiny** — extra complexity buys almost nothing.
+# - At high degrees the unseen-data error **rises** while training error stays low — that is **overfitting**: the model memorizes noise instead of learning the pattern.
+# - Rule of thumb: pick the **simplest model** that performs well → **degree 2**.
+
+# In[24]:
+
+
+# See overfitting with your own eyes: degree 2 vs degree 12
+plt.scatter(X, y, alpha=0.4, label="Data")
+for d, color in [(2, "green"), (12, "purple")]:
+    m = make_pipeline(StandardScaler(), PolynomialFeatures(degree=d, include_bias=False), LinearRegression())
+    m.fit(X_train, y_train)
+    plt.plot(x_line, m.predict(x_line), color=color, linewidth=2.5, label=f"Degree {d}")
+plt.ylim(0, 50)
+plt.xlabel("Horsepower")
+plt.ylabel("mpg")
+plt.title("Good fit (degree 2) vs Overfitting (degree 12)")
+plt.legend()
+plt.show()
+
+
+# The degree-12 curve wiggles to chase individual points, especially at the edges — it won't generalize well to new cars.
+
+# ---
+# ## Step 19: Use the models to make predictions
+# A new car has **150 horsepower**. What mpg should we expect?
+
+# In[25]:
+
+
+new_car = pd.DataFrame({"horsepower": [150]})
+
+pred_lin  = lin_model.predict(new_car)[0]
+pred_poly = poly_model.predict(poly.transform(new_car))[0]
+
+print(f"Linear model predicts    : {pred_lin:.1f} mpg")
+print(f"Polynomial model predicts: {pred_poly:.1f} mpg")
+
+
+# ---
+# ## Summary
+# 
+# | Concept | Key point |
+# |---|---|
+# | Linear Regression | Fits a straight line: $y = b_0 + b_1x$ |
+# | Polynomial Regression | Adds $x^2, x^3, …$ so the line can curve — still solved with linear regression |
+# | Train/Test split | Judge models on data they have never seen |
+# | Residual plot | A pattern in residuals = model is missing something |
+# | Cross-validation | Average score over many splits — more reliable than one test set |
+# | Overfitting | Too complex a model memorizes noise; error on new data goes up |
+# 
+# ## Practice exercises for students
+# 1. Replace `horsepower` with `weight`. Is the relationship curved too?
+# 2. Try `degree=3`. Does test R² improve over degree 2?
+# 3. Change `random_state` to 0 and rerun. Do the results change much? Why?
+# 4. **Multiple regression:** use `X = df[["horsepower", "weight"]]`. Does R² go up?
+# 5. Predict the mpg of a car with 60 horsepower and with 230 horsepower using both models. Which predictions seem more reali
+
+
+
+################################################################################
+# FILE 5/9: lab05-logistic-regression-53-4.ipynb
+# Total Cells: 4
+################################################################################
+
+# --- Cell 1/4 (code | In [2]) ---
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# 1. Prepare the dataset
+# Input feature: hours studied
+X = np.array([[1], [2], [3], [4], [5],
+              [6], [7], [8], [9], [10],
+             [5.5], [6.5], [5.4],[3.4]])
+
+# Target: 0 = Fail, 1 = Pass
+y = np.array([0, 0, 0, 1, 0, 1, 1, 0, 1, 1,1,1,0,0])
+
+
+# --- Cell 2/4 (code | In [3]) ---
+# 2. Create the Logistic Regression model
+model = LogisticRegression()
+
+# 3. Train the model
+model.fit(X, y)
+
+# 4. Make predictions
+y_pred = model.predict(X)
+
+# 5. Display the results
+print("Actual values:    ", y)
+print("Predicted values: ", y_pred)
+
+
+# --- Cell 3/4 (code | In [4]) ---
+# 6. Evaluate the model
+accuracy = accuracy_score(y, y_pred)
+print("Accuracy:", accuracy)
+
+print("\nConfusion Matrix:")
+print(confusion_matrix(y, y_pred))
+
+print("\nClassification Report:")
+print(classification_report(y, y_pred, zero_division=0))
+
+
+# --- Cell 4/4 (code | In [5]) ---
+# 7. Predict for a new student
+hours = np.array([[4.5], [6.5], [8.5]])
+
+predictions = model.predict(hours)
+probabilities = model.predict_proba(hours)
+
+for i in range(len(hours)):
+    result = "Pass" if predictions[i] == 1 else "Fail"
+    print(
+        f"Hours: {hours[i][0]}, "
+        f"Prediction: {result}, "
+        f"Pass probability: {probabilities[i][1]:.2f}"
+    )
+
+# 8. Plot the data and predicted probabilities
+x_plot = np.linspace(0, 11, 200).reshape(-1, 1)
+y_prob = model.predict_proba(x_plot)[:, 1]
+
+plt.scatter(X, y, label="Actual data")
+plt.plot(x_plot, y_prob, color="red", label="Logistic curve")
+plt.axhline(y=0.5, linestyle="--", color="gray",
+            label="Decision threshold = 0.5")
+
+plt.xlabel("Hours Studied")
+plt.ylabel("Probability of Passing")
+plt.title("Logistic Regression")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+
+
+################################################################################
+# FILE 6/9: lab06-find-s-algorithm.ipynb
+# Total Cells: 4
+################################################################################
+
+# --- Cell 1/4 (code | In [ ]) ---
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
+
+# 1. Prepare the dataset (EnjoySport)
+# Input features: weather conditions
+attributes = ["Sky", "AirTemp", "Humidity", "Wind", "Water", "Forecast"]
+
+X = np.array([["Sunny", "Warm", "Normal", "Strong", "Warm", "Same"],
+              ["Sunny", "Warm", "High",   "Strong", "Warm", "Same"],
+              ["Rainy", "Cold", "High",   "Strong", "Warm", "Change"],
+              ["Sunny", "Warm", "High",   "Strong", "Cool", "Change"]])
+
+# Target: 0 = No (does not enjoy sport), 1 = Yes (enjoys sport)
+y = np.array([1, 1, 0, 1])
+
+
+# --- Cell 2/4 (code | In [ ]) ---
+# 2. Create the Find-S algorithm
+def find_s(X, y):
+    h = ["0"] * X.shape[1]            # start with the most specific hypothesis
+    history = [h.copy()]
+
+    for i in range(len(X)):
+        if y[i] == 1:                 # use only positive examples
+            for j in range(len(h)):
+                if h[j] == "0":       # first positive example: copy the value
+                    h[j] = str(X[i][j])
+                elif h[j] != X[i][j]: # values differ: generalise to "?"
+                    h[j] = "?"
+        history.append(h.copy())      # negative examples leave h unchanged
+
+    return h, history
+
+def predict(h, X):
+    # 1 if every attribute matches h (or h has "?"), otherwise 0
+    return np.array([1 if all(hv == "?" or hv == xv for hv, xv in zip(h, x)) else 0
+                     for x in X])
+
+# 3. Train the model
+hypothesis, history = find_s(X, y)
+
+for step, h in enumerate(history):
+    print(f"h{step}:", h)
+print("\nFinal hypothesis:", hypothesis)
+
+# 4. Make predictions
+y_pred = predict(hypothesis, X)
+
+# 5. Display the results
+print("\nActual values:    ", y)
+print("Predicted values: ", y_pred)
+
+
+# --- Cell 3/4 (code | In [ ]) ---
+# 6. Evaluate the model
+accuracy = accuracy_score(y, y_pred)
+print("Accuracy:", accuracy)
+
+print("\nConfusion Matrix:")
+print(confusion_matrix(y, y_pred))
+
+print("\nClassification Report:")
+print(classification_report(y, y_pred, target_names=["No", "Yes"], zero_division=0))
+
+
+# --- Cell 4/4 (code | In [ ]) ---
+# 7. Predict for new days
+new_days = np.array([["Sunny", "Warm", "Normal", "Strong", "Cool", "Change"],
+                     ["Rainy", "Warm", "High",   "Strong", "Warm", "Same"],
+                     ["Sunny", "Warm", "High",   "Weak",   "Warm", "Same"]])
+
+predictions = predict(hypothesis, new_days)
+
+for i in range(len(new_days)):
+    result = "Yes" if predictions[i] == 1 else "No"
+    print(f"Day: {new_days[i].tolist()}, Prediction: EnjoySport = {result}")
+
+# 8. Plot how the hypothesis changes after each example
+# 0 = not set yet ("0"), 1 = specific value, 2 = any value ("?")
+grid = np.array([[0 if v == "0" else 2 if v == "?" else 1 for v in h] for h in history])
+row_labels = ["h0 (start)"] + [f"h{i+1} after Ex {i+1} ({'Yes' if y[i] == 1 else 'No'})"
+                               for i in range(len(y))]
+
+plt.figure(figsize=(9, 4))
+plt.imshow(grid, cmap=plt.matplotlib.colors.ListedColormap(["lightgray", "lightgreen", "orange"]),
+           vmin=0, vmax=2)
+
+for r in range(len(history)):
+    for c in range(len(attributes)):
+        plt.text(c, r, history[r][c], ha="center", va="center", fontsize=9)
+
+plt.xticks(range(len(attributes)), attributes)
+plt.yticks(range(len(row_labels)), row_labels)
+plt.title('Find-S: Hypothesis After Each Example  (gray = "0", green = value, orange = "?")')
+plt.tight_layout()
+plt.show()
+
+
+
+################################################################################
+# FILE 7/9: lab07-clusteralgo-53-4.ipynb
+# Total Cells: 7
+################################################################################
+
+# --- Cell 1/7 (code | In [1]) ---
+import math
+
+
+# ------------------------------------------------------------------
+# Helper: Euclidean distance between two points
+# ------------------------------------------------------------------
+def distance(p, q):
+    return math.sqrt(sum((a - b) ** 2 for a, b in zip(p, q)))
+
+
+# ------------------------------------------------------------------
+# Our sample data (10 points in 2-D)
+# ------------------------------------------------------------------
+X = [
+    (0, 0),  # x1
+    (3, 8),  # x2
+    (2, 2),  # x3
+    (1, 1),  # x4
+    (5, 3),  # x5
+    (4, 8),  # x6
+    (6, 3),  # x7
+    (5, 4),  # x8
+    (6, 4),  # x9
+    (7, 5),  # x10
+]
+
+
+def name(i):
+    """Index 0 -> 'x1', index 1 -> 'x2', ..."""
+    return f"x{i + 1}"
+
+
+# --- Cell 2/7 (code | In [2]) ---
+# ==================================================================
+# 1) SIMPLE CLUSTER SEEKING ALGORITHM
+# ==================================================================
+# Idea: walk through the points ONE BY ONE.
+#   - The first point becomes the first cluster centre.
+#   - For every next point, find the nearest existing centre.
+#       * If that distance <= T   -> join that cluster.
+#       * If that distance >  T   -> this point becomes a NEW centre.
+# T (threshold) is chosen by you.
+# ==================================================================
+def simple_cluster_seeking(points, T):
+    print(f"\n===== SIMPLE CLUSTER SEEKING  (T = {T}) =====")
+
+    centres = [0]                 # store indexes of centre points
+    labels = [0] * len(points)    # cluster number of every point
+    print(f"Step 1: {name(0)}{points[0]} becomes centre z1")
+
+    for i in range(1, len(points)):
+        # distance from this point to every existing centre
+        dists = [distance(points[i], points[c]) for c in centres]
+        nearest = dists.index(min(dists))
+        d_text = ", ".join(f"z{k + 1}={d:.2f}" for k, d in enumerate(dists))
+
+        if dists[nearest] > T:
+            centres.append(i)
+            labels[i] = len(centres) - 1
+            print(f"{name(i)}{points[i]}: distances [{d_text}] "
+                  f"-> all > {T}  => NEW centre z{len(centres)}")
+        else:
+            labels[i] = nearest
+            print(f"{name(i)}{points[i]}: distances [{d_text}] "
+                  f"-> join cluster z{nearest + 1}")
+
+    print_result(points, centres, labels)
+    return centres, labels
+
+
+
+# --- Cell 3/7 (code | In [4]) ---
+def print_result(points, centres, labels):
+    print("\nFINAL CLUSTERS:")
+    for k, c in enumerate(centres):
+        members = [name(i) for i in range(len(points)) if labels[i] == k]
+        print(f"  Cluster {k + 1} (centre {name(c)}{points[c]}): {members}")
+
+
+# --- Cell 4/7 (code | In [5]) ---
+if __name__ == "__main__":
+    s_centres, s_labels = simple_cluster_seeking(X, T=3)
+    
+   
+
+
+# --- Cell 5/7 (code | In [6]) ---
+# ==================================================================
+# 2) MAXIMIN (MAX-MIN) DISTANCE ALGORITHM
+# ==================================================================
+# Idea: pick centres that are as FAR APART as possible.
+#   Step 1: first point = centre z1.
+#   Step 2: point FARTHEST from z1 = centre z2.
+#   Step 3: for every remaining point, find its distance to its
+#           NEAREST centre (the "min").
+#           Take the point whose min-distance is LARGEST (the "max").
+#           -> that is why it is called MAX-MIN.
+#   Step 4: if that max-min distance > fraction * (average distance
+#           between existing centres), make it a new centre and go
+#           back to Step 3. Otherwise STOP.
+#   Step 5: assign every point to its nearest centre.
+# fraction is usually 1/2.
+# ==================================================================
+def maximin(points, fraction=0.5):
+    print(f"\n===== MAXIMIN DISTANCE ALGORITHM  (fraction = {fraction}) =====")
+
+    # Step 1
+    centres = [0]
+    print(f"Step 1: {name(0)}{points[0]} becomes centre z1")
+
+    # Step 2: farthest point from z1
+    d_from_z1 = [distance(p, points[0]) for p in points]
+    far = d_from_z1.index(max(d_from_z1))
+    centres.append(far)
+    print(f"Step 2: farthest point from z1 is {name(far)}{points[far]} "
+          f"(distance {d_from_z1[far]:.2f}) -> centre z2")
+
+    # Steps 3-4: keep adding centres
+    while True:
+        # average distance between all pairs of existing centres
+        pair_d = [distance(points[a], points[b])
+                  for idx, a in enumerate(centres) for b in centres[idx + 1:]]
+        avg = sum(pair_d) / len(pair_d)
+        limit = fraction * avg
+
+        # min distance of each non-centre point to its nearest centre
+        best_point, best_d = None, -1
+        print(f"\n  Current centres: {[name(c) for c in centres]}")
+        for i, p in enumerate(points):
+            if i in centres:
+                continue
+            min_d = min(distance(p, points[c]) for c in centres)
+            print(f"    {name(i)}{p}: distance to nearest centre = {min_d:.2f}")
+            if min_d > best_d:
+                best_point, best_d = i, min_d
+
+        print(f"  MAX of these minimums = {best_d:.2f} at {name(best_point)}")
+        print(f"  Limit = {fraction} x average centre distance "
+              f"({avg:.2f}) = {limit:.2f}")
+
+        if best_d > limit:
+            centres.append(best_point)
+            print(f"  {best_d:.2f} > {limit:.2f}  => {name(best_point)} "
+                  f"becomes centre z{len(centres)}")
+        else:
+            print(f"  {best_d:.2f} <= {limit:.2f}  => STOP, no more centres")
+            break
+
+    # Step 5: assign each point to its nearest centre
+    labels = []
+    for p in points:
+        d = [distance(p, points[c]) for c in centres]
+        labels.append(d.index(min(d)))
+
+    print_result(points, centres, labels)
+    return centres, labels
+
+
+# --- Cell 6/7 (code | In [7]) ---
+def print_result(points, centres, labels):
+    print("\nFINAL CLUSTERS:")
+    for k, c in enumerate(centres):
+        members = [name(i) for i in range(len(points)) if labels[i] == k]
+        print(f"  Cluster {k + 1} (centre {name(c)}{points[c]}): {members}")
+
+
+# --- Cell 7/7 (code | In [8]) ---
+if __name__ == "__main__":
+    
+    m_centres, m_labels = maximin(X, fraction=0.5)
+
+
+
+################################################################################
+# FILE 8/9: lab08-dbscan-53-4.ipynb
+# Total Cells: 3
+################################################################################
+
+# --- Cell 1/3 (code | In [1]) ---
+"""
+DBSCAN — Density-Based Spatial Clustering of Applications with Noise
+====================================================================
+
+IDEA IN ONE SENTENCE
+--------------------
+A cluster is a region where points are packed DENSELY together; points in
+empty (sparse) areas are NOISE.
+
+TWO SETTINGS
+------------
+- eps         : radius of the circle drawn around each point
+- min_samples : how many points (including itself) must be inside that circle
+                for the point to count as being in a "dense" area
+
+THREE TYPES OF POINTS
+---------------------
+- CORE point   : has >= min_samples neighbours within eps        (inside a crowd)
+- BORDER point : not core, but is within eps of a core point     (edge of a crowd)
+- NOISE point  : neither of the above                            (alone) -> label -1
+
+ALGORITHM
+---------
+For each unvisited point P:
+  1. Find its neighbours (points within eps).
+  2. If too few neighbours -> mark NOISE for now (it may become a border later).
+  3. Otherwise start a NEW cluster and "grow" it:
+       keep adding neighbours; whenever an added point is ALSO a core point,
+       add ITS neighbours too (the cluster spreads like a flood).
+
+WHY DBSCAN?  You don't choose the number of clusters, it finds weird shapes
+(rings, moons), and it detects outliers automatically.
+
+Run:  python dbscan.py
+"""
+
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.cluster import DBSCAN, KMeans
+from sklearn.datasets import make_moons
+from sklearn.neighbors import NearestNeighbors
+
+NOISE = -1
+UNVISITED = -2
+
+
+# --- Cell 2/3 (code | In [2]) ---
+# ---------------------------------------------------------------------------
+# PART 1: DBSCAN from scratch
+# ---------------------------------------------------------------------------
+def region_query(data, point_idx, eps):
+    """Return indexes of all points within distance eps of data[point_idx]."""
+    distances = np.sqrt(np.sum((data - data[point_idx]) ** 2, axis=1))
+    return list(np.where(distances <= eps)[0])   # includes the point itself
+
+
+def dbscan_from_scratch(data, eps, min_samples, verbose=False):
+    labels = np.full(len(data), UNVISITED)
+    cluster_id = 0
+
+    for p in range(len(data)):
+        if labels[p] != UNVISITED:
+            continue                      # already handled
+
+        neighbours = region_query(data, p, eps)
+
+        # Not dense enough -> noise (for now)
+        if len(neighbours) < min_samples:
+            labels[p] = NOISE
+            if verbose:
+                print(f"P{p}: only {len(neighbours)} neighbour(s) -> NOISE (for now)")
+            continue
+
+        # p is a CORE point -> start a new cluster
+        if verbose:
+            print(f"P{p}: {len(neighbours)} neighbours -> CORE, start cluster {cluster_id}")
+        labels[p] = cluster_id
+
+        # Grow the cluster: a queue of points to explore
+        queue = [n for n in neighbours if n != p]
+        while queue:
+            q = queue.pop(0)
+
+            if labels[q] == NOISE:        # noise next to a core point = BORDER
+                labels[q] = cluster_id
+                if verbose:
+                    print(f"   P{q}: was noise -> BORDER of cluster {cluster_id}")
+                continue
+            if labels[q] != UNVISITED:    # already in a cluster
+                continue
+
+            labels[q] = cluster_id
+            q_neighbours = region_query(data, q, eps)
+            if len(q_neighbours) >= min_samples:
+                # q is also CORE -> its neighbours join the cluster too
+                if verbose:
+                    print(f"   P{q}: CORE -> keep expanding")
+                queue.extend(q_neighbours)
+            elif verbose:
+                print(f"   P{q}: BORDER (joins, but doesn't expand)")
+
+        cluster_id += 1
+
+    return labels
+
+
+# Tiny example you can trace by hand
+points = np.array([
+    [1.0, 1.0], [1.2, 1.1], [0.9, 1.3], [1.1, 0.8],   # P0-P3 : dense group A
+    [5.0, 5.0], [5.2, 5.1], [4.9, 5.3], [5.1, 4.8],   # P4-P7 : dense group B
+    [3.0, 9.0],                                       # P8    : all alone
+])
+
+print("=" * 60)
+print("PART 1: trace DBSCAN on 9 points (eps=0.5, min_samples=3)")
+print("=" * 60)
+tiny_labels = dbscan_from_scratch(points, eps=0.5, min_samples=3, verbose=True)
+print("Labels:", tiny_labels, "  (-1 means noise)")
+
+
+# --- Cell 3/3 (code | In [3]) ---
+
+# ---------------------------------------------------------------------------
+# PART 2: Where DBSCAN shines — non-round shapes + outliers
+# ---------------------------------------------------------------------------
+X, _ = make_moons(n_samples=300, noise=0.06, random_state=0)
+rng = np.random.default_rng(1)
+outliers = rng.uniform(low=[-1.5, -1.0], high=[2.5, 1.5], size=(15, 2))
+X = np.vstack([X, outliers])
+
+EPS, MIN_SAMPLES = 0.2, 5
+ours = dbscan_from_scratch(X, eps=EPS, min_samples=MIN_SAMPLES)
+sk = DBSCAN(eps=EPS, min_samples=MIN_SAMPLES).fit(X)
+print("\nPART 2: from-scratch labels identical to sklearn?",
+      np.array_equal(ours, sk.labels_))
+print(f"Clusters found: {len(set(ours)) - (1 if NOISE in ours else 0)}, "
+      f"noise points: {np.sum(ours == NOISE)}")
+
+kmeans_labels = KMeans(n_clusters=2, n_init=10, random_state=0).fit_predict(X)
+
+# mark core / border / noise for the picture
+core_mask = np.zeros(len(X), dtype=bool)
+core_mask[sk.core_sample_indices_] = True
+noise_mask = sk.labels_ == NOISE
+border_mask = ~core_mask & ~noise_mask
+
+fig, axes = plt.subplots(1, 3, figsize=(17, 4.8))
+
+axes[0].scatter(X[:, 0], X[:, 1], c=kmeans_labels, cmap="coolwarm", s=18)
+axes[0].set_title("K-Means (k=2): cuts the moons wrongly,\nand forces outliers into clusters")
+
+axes[1].scatter(X[~noise_mask, 0], X[~noise_mask, 1], c=ours[~noise_mask], cmap="coolwarm", s=18)
+axes[1].scatter(X[noise_mask, 0], X[noise_mask, 1], c="black", marker="x", s=40, label="noise (-1)")
+axes[1].set_title(f"DBSCAN (eps={EPS}, min_samples={MIN_SAMPLES}):\nfollows the shapes, flags outliers")
+axes[1].legend(loc="lower left")
+
+axes[2].scatter(X[core_mask, 0], X[core_mask, 1], c="tab:blue", s=18, label="core")
+axes[2].scatter(X[border_mask, 0], X[border_mask, 1], c="orange", s=40, label="border")
+axes[2].scatter(X[noise_mask, 0], X[noise_mask, 1], c="black", marker="x", s=40, label="noise")
+# draw the eps-circle around one core point to show what "neighbourhood" means
+c = X[sk.core_sample_indices_[0]]
+axes[2].add_patch(plt.Circle(c, EPS, color="green", fill=False, linewidth=2))
+axes[2].annotate("eps circle", c, xytext=(c[0] + 0.3, c[1] + 0.4),
+                 arrowprops=dict(arrowstyle="->", color="green"), color="green")
+axes[2].set_title("Core / border / noise points")
+axes[2].legend(loc="lower left")
+for ax in axes:
+    ax.set_aspect("equal")
+
+plt.tight_layout()
+plt.savefig("dbscan_1_moons.png", dpi=120)
+print("Saved dbscan_1_moons.png")
+
+
+# ---------------------------------------------------------------------------
+# PART 3: How to choose eps — the k-distance plot ("elbow")
+# ---------------------------------------------------------------------------
+# For every point, find the distance to its k-th nearest neighbour
+# (k = min_samples). Sort and plot. The sharp bend ("elbow") is a good eps.
+nn = NearestNeighbors(n_neighbors=MIN_SAMPLES).fit(X)
+distances, _ = nn.kneighbors(X)
+k_dist = np.sort(distances[:, -1])
+
+fig, axes = plt.subplots(1, 4, figsize=(18, 4.2))
+axes[0].plot(k_dist)
+axes[0].axhline(EPS, color="red", linestyle="--", label=f"eps = {EPS}")
+axes[0].set_title(f"k-distance plot (k={MIN_SAMPLES})\npick eps near the elbow")
+axes[0].set_xlabel("points sorted by distance")
+axes[0].set_ylabel(f"distance to {MIN_SAMPLES}th neighbour")
+axes[0].legend()
+
+# Effect of eps: too small, good, too big
+for ax, eps in zip(axes[1:], [0.08, 0.2, 0.6]):
+    lab = DBSCAN(eps=eps, min_samples=MIN_SAMPLES).fit_predict(X)
+    n_clusters = len(set(lab)) - (1 if NOISE in lab else 0)
+    ax.scatter(X[lab != NOISE, 0], X[lab != NOISE, 1], c=lab[lab != NOISE], cmap="tab10", s=15)
+    ax.scatter(X[lab == NOISE, 0], X[lab == NOISE, 1], c="black", marker="x", s=20)
+    ax.set_title(f"eps={eps}: {n_clusters} clusters, {np.sum(lab == NOISE)} noise")
+
+plt.tight_layout()
+plt.savefig("dbscan_2_choosing_eps.png", dpi=120)
+print("Saved dbscan_2_choosing_eps.png")
+
+print("""
+KEY TAKEAWAYS
+-------------
++ No need to choose the number of clusters.
++ Finds any shape (moons, rings, snakes), not just round blobs.
++ Built-in outlier detection (label -1).
+- Results depend heavily on eps: too small -> everything is noise,
+  too big -> everything merges into one cluster.
+- Struggles when clusters have very DIFFERENT densities (one eps can't fit all).
+- Scale your features first (e.g. StandardScaler), since eps is a distance.
+Rule of thumb: min_samples >= number_of_features + 1 (often 2 x features).
+""")
+
+
+
+################################################################################
+# FILE 9/9: lab09-hierarchical-algorithm.ipynb
+# Total Cells: 5
+################################################################################
+
+# --- Cell 1/5 (code | In [1]) ---
+"""
+HIERARCHICAL CLUSTERING (Agglomerative) — explained with code
+=============================================================
+
+IDEA IN ONE SENTENCE
+--------------------
+Start with every point as its own cluster, then repeatedly MERGE the two
+closest clusters, until only one big cluster is left.
+
+The history of merges forms a tree called a DENDROGRAM. You "cut" the tree
+at some height to get the number of clusters you want.
+
+STEPS
+-----
+1. Put each point in its own cluster       ->  n clusters
+2. Find the two clusters that are closest
+3. Merge them                               ->  n-1 clusters
+4. Repeat steps 2-3 until 1 cluster remains (or until you have k clusters)
+
+HOW DO WE MEASURE DISTANCE BETWEEN TWO *CLUSTERS*?  ("linkage")
+---------------------------------------------------------------
+- single   : distance of the CLOSEST pair of points   (min)
+- complete : distance of the FARTHEST pair of points  (max)
+- average  : AVERAGE distance over all pairs
+- ward     : merge that increases total variance the least (sklearn default)
+
+Run:  python hierarchical_clustering.py
+"""
+
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.cluster.hierarchy import dendrogram, linkage
+from sklearn.cluster import AgglomerativeClustering
+
+
+# --- Cell 2/5 (code | In [2]) ---
+
+# ---------------------------------------------------------------------------
+# PART 1: A tiny example you can follow by hand (6 points)
+# ---------------------------------------------------------------------------
+points = np.array([
+    [1.0, 1.0],   # P0
+    [1.5, 1.0],   # P1
+    [5.0, 5.0],   # P2
+    [5.5, 5.2],   # P3
+    [9.0, 1.0],   # P4
+    [9.2, 1.5],   # P5
+])
+
+
+def euclidean(a, b):
+    """Straight-line distance between two points."""
+    return np.sqrt(np.sum((a - b) ** 2))
+
+
+# --- Cell 3/5 (code | In [3]) ---
+def cluster_distance(cluster_a, cluster_b, data, method="single"):
+    """
+    Distance between two clusters.
+    cluster_a / cluster_b are lists of point indexes, e.g. [0, 1].
+    """
+    # all pairwise distances between a point in A and a point in B
+    dists = [euclidean(data[i], data[j]) for i in cluster_a for j in cluster_b]
+
+    if method == "single":      # closest pair
+        return min(dists)
+    if method == "complete":    # farthest pair
+        return max(dists)
+    if method == "average":     # mean of all pairs
+        return sum(dists) / len(dists)
+    raise ValueError("method must be single, complete or average")
+
+
+# --- Cell 4/5 (code | In [4]) ---
+def hierarchical_from_scratch(data, k=1, method="single", verbose=True):
+    """
+    Agglomerative clustering written in plain Python.
+    Stops when only k clusters remain. Returns a label for each point.
+    """
+    # Step 1: every point is its own cluster
+    clusters = [[i] for i in range(len(data))]
+    if verbose:
+        print(f"Start: {clusters}")
+
+    step = 1
+    while len(clusters) > k:
+        # Step 2: find the closest pair of clusters
+        best_dist = float("inf")
+        best_pair = None
+        for i in range(len(clusters)):
+            for j in range(i + 1, len(clusters)):
+                d = cluster_distance(clusters[i], clusters[j], data, method)
+                if d < best_dist:
+                    best_dist = d
+                    best_pair = (i, j)
+
+        # Step 3: merge them
+        i, j = best_pair
+        if verbose:
+            print(f"Step {step}: merge {clusters[i]} + {clusters[j]}  "
+                  f"(distance = {best_dist:.2f})")
+        clusters[i] = clusters[i] + clusters[j]
+        del clusters[j]
+        if verbose:
+            print(f"         clusters now: {clusters}")
+        step += 1
+
+    # convert list-of-clusters into one label per point
+    labels = np.zeros(len(data), dtype=int)
+    for label, members in enumerate(clusters):
+        for idx in members:
+            labels[idx] = label
+    return labels
+
+
+print("=" * 60)
+print("PART 1: watch the merges happen step by step (single linkage)")
+print("=" * 60)
+hierarchical_from_scratch(points, k=1, method="single")
+
+print("\nNow stop early at k=3 clusters:")
+labels_tiny = hierarchical_from_scratch(points, k=3, method="single", verbose=False)
+print("Labels:", labels_tiny)   # P0,P1 together; P2,P3 together; P4,P5 together
+
+
+
+# --- Cell 5/5 (code | In [5]) ---
+# ---------------------------------------------------------------------------
+# PART 2: The DENDROGRAM — the "family tree" of merges
+# ---------------------------------------------------------------------------
+# scipy builds the same merge history for us and can draw it.
+Z = linkage(points, method="single")
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
+
+axes[0].scatter(points[:, 0], points[:, 1], s=120, c=labels_tiny, cmap="viridis")
+for i, (x, y) in enumerate(points):
+    axes[0].annotate(f"P{i}", (x, y), textcoords="offset points", xytext=(6, 6))
+axes[0].set_title("6 points, 3 clusters (from-scratch code)")
+
+dendrogram(Z, labels=[f"P{i}" for i in range(len(points))], ax=axes[1])
+axes[1].axhline(y=2.5, color="red", linestyle="--")
+axes[1].text(0.3, 2.7, "cut here -> 3 clusters", color="red")
+axes[1].set_title("Dendrogram (height = merge distance)")
+axes[1].set_ylabel("distance")
+
+plt.tight_layout()
+plt.savefig("hierarchical_1_dendrogram.png", dpi=120)
+print("\nSaved hierarchical_1_dendrogram.png")
+print("TIP: a long vertical line in the dendrogram = a big jump in distance.")
+print("     Cutting across the longest lines gives a natural number of clusters.")
+
+
+# ---------------------------------------------------------------------------
+# PART 3: Real-sized data + scikit-learn, and comparing linkages
+# ---------------------------------------------------------------------------
+rng = np.random.default_rng(42)
+blob1 = rng.normal(loc=[0, 0], scale=0.6, size=(50, 2))
+blob2 = rng.normal(loc=[5, 5], scale=0.6, size=(50, 2))
+blob3 = rng.normal(loc=[0, 6], scale=0.6, size=(50, 2))
+X = np.vstack([blob1, blob2, blob3])
+
+# check: our from-scratch version matches sklearn
+ours = hierarchical_from_scratch(X, k=3, method="average", verbose=False)
+sk = AgglomerativeClustering(n_clusters=3, linkage="average").fit_predict(X)
+# label numbers can differ, so compare groupings not raw numbers
+same = all((ours[i] == ours[j]) == (sk[i] == sk[j])
+           for i in range(len(X)) for j in range(i + 1, len(X)))
+print("\nPART 3: from-scratch result matches sklearn?", same)
+
+# On easy round blobs every linkage gives the same answer, so to SEE the
+# difference we use a harder shape: two interlocking half-moons.
+from sklearn.datasets import make_moons
+M, _ = make_moons(n_samples=200, noise=0.05, random_state=0)
+
+fig, axes = plt.subplots(2, 4, figsize=(18, 8))
+for col, method in enumerate(["single", "complete", "average", "ward"]):
+    lab_blobs = AgglomerativeClustering(n_clusters=3, linkage=method).fit_predict(X)
+    axes[0, col].scatter(X[:, 0], X[:, 1], c=lab_blobs, cmap="viridis", s=20)
+    axes[0, col].set_title(f"blobs, linkage = '{method}'")
+
+    lab_moons = AgglomerativeClustering(n_clusters=2, linkage=method).fit_predict(M)
+    axes[1, col].scatter(M[:, 0], M[:, 1], c=lab_moons, cmap="coolwarm", s=20)
+    axes[1, col].set_title(f"moons, linkage = '{method}'")
+plt.suptitle("Top: easy blobs, every linkage agrees.   "
+             "Bottom: moons, only 'single' follows the curved shape.")
+plt.tight_layout()
+plt.savefig("hierarchical_2_linkages.png", dpi=120)
+print("Saved hierarchical_2_linkages.png")
+
+print("""
+KEY TAKEAWAYS
+-------------
++ You don't need to choose k before running: build the tree once, then cut.
++ The dendrogram shows HOW clusters are related, not just which point is where.
+- Slow on big data: roughly O(n^2) memory and O(n^2)-O(n^3) time.
+- A merge can never be undone, so early mistakes stay.
+- 'single' linkage can create long "chains"; 'ward' likes round, equal-size blobs.
+""")
+
+
